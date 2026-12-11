@@ -1,12 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Customer Home | AASTU Cafeteria</title>
 </head>
 <body>
-     <header>
+
+    <header>
         <nav>
             <h2>AASTU Cafeteria</h2>
 
@@ -18,8 +20,108 @@
             </ul>
         </nav>
     </header>
- <footer>
+
+    <main>
+
+        <!-- Welcome section -->
+        <section>
+            <h1>Welcome to AASTU Cafeteria, [Customer Name]!</h1>
+
+            <p>
+                Welcome to our cafeteria. Explore a variety of delicious meals,
+                check food prices, and find your favorite dishes.
+            </p>
+
+            <a href="menu.html">Explore Our Menu</a>
+        </section>
+
+        <!-- Search food -->
+        <section>
+            <h2>Find Your Favorite Food</h2>
+
+            <form action="menu.html" method="get">
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search for something you want to eat"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <!-- Categories of food -->
+        <section>
+            <h2>Food Categories</h2>
+
+            <ul>
+                <li><a href="menu.html?category=breakfast">Breakfast</a></li>
+                <li><a href="menu.html?category=lunch-dinner">Lunch and Dinner</a></li>
+                <li><a href="menu.html?category=drinks">Drinks</a></li>
+                <li><a href="menu.html?category=snacks">Snacks</a></li>
+            </ul>
+        </section>
+
+        <!-- Popular foods -->
+        <section>
+            <h2>Popular Foods</h2>
+
+            <a href="food-detail.html?id=1">
+                <article>
+                    <h3>Beyaynetu</h3>
+                    <img src="images/Beyaynetu.jpg" alt="Beyaynetu" width="200" height="150">
+
+                    <p>
+                        Traditional Ethiopian mixed platter served with a variety
+                        of flavorful stews and vegetables.
+                    </p>
+
+                    <p>Price: 170 ETB</p>
+                </article>
+            </a>
+
+            <a href="food-detail.html?id=2">
+                <article>
+                    <h3>Pasta</h3>
+                    <img src="images/pasta.jpg" alt="Pasta" width="200" height="150">
+
+                    <p>
+                        Delicious pasta served with rich sauce and flavorful spices.
+                    </p>
+
+                    <p>Price: 140 ETB</p>
+                </article>
+            </a>
+
+            <a href="food-detail.html?id=3">
+                <article>
+                    <h3>Tegabino</h3>
+                    <img src="images/tegabino.jpg" alt="Tegabino" width="200" height="150">
+
+                    <p>
+                        Traditional Ethiopian chickpea stew served in a clay pot.
+                    </p>
+
+                    <p>Price: 160 ETB</p>
+                </article>
+            </a>
+        </section>
+
+        <!-- Explore full menu -->
+        <section>
+            <h2>Explore Our Menu</h2>
+
+            <p>
+                Discover all the delicious meals available at AASTU Cafeteria.
+            </p>
+
+            <a href="menu.html">View Full Menu</a>
+        </section>
+
+    </main>
+
+    <footer>
         <p>&copy; 2026 AASTU Cafeteria. All rights reserved.</p>
     </footer>
+
 </body>
 </html>
