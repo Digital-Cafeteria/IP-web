@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width", initial-scale="1.0">
+<title>My profile | Campus Cafteria </title>
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/auth.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="logo" href="customer-home.html">Campus Cafteria</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="customer-home.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html" aria-current="page">Profile</a>
+            </nav>
+        </header>
+
+        <main>
+<div class="profile-layout">
+    <aside class="card profile-summary">
+        <div class="avatar" aria-hidden="true">AB</div>
+        <h1>Abebe Bekele</h1>
+        <p>Student, ID URG/1234/15</p>
+        <a class="btn btn-outline" href="login.html">Log out</a>
+    </aside>
+<div class="profile-forms">
+    <div class="success" id="saved" role="status">your changes are saved.
+</div>
+<section class="card">
+    <h2>Personal information</h2>
+    <form action="profile.html#saved">
+        <div class="fields">
+            <div class="form-group">
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname" value="Abebe B ekele" required>
+                <span class="error">Enter your full name.</span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" value="abebe@university.edu" required>
+                    <span class="error">Enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" value="0912345678" required>
+                    <span class="error">Enter your phone number.</span>
+                </div>
+                <div class="form-group">
+                    <label for="diet">Dietary preference</label>
+                    <select id="diet">
+                        <option>No preference</option>
+                        <option>Fasting(vegan)</option>
+                        <option>vegeterian</option>
+                    </select>
+                </div>
+                </div>
+                <button type="submit" class="btn">Save changes</button>
+                </form>
+                </section>
+                <section class="card">
+                    <h2>Change password</h2>
+                    <form action="profile.html#saved">
+                <div class="form-group">
+                    <label for="current">Current password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="current" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" aria-label="show password">&#128065;</button>
+</div>
+<span class="error">Enter your current password.</span>
+</div>
+<div class="form-group">
+    <label for="new">New password</label>
+    <div class="password-wrap">
+        <input type="password" id="new" autocomplete="new-password" minlength="8" required>
+        <button type="button" class="toggle-password" aria-label="show password">&#128065;</button>
+        </div>
+        <span class="error" >Use at least 8 characters.</span>
+        </div>
+        <button type="submit" class="btn">Update password</button>
+        </form>
+        </section>
+        </div>
+        </div>
+        </main>
+        <footer class="site-footer">&copy;2026 Digitalized Campus Cafteria System</footer>
+        <script src="js/auth.js"></script>
+    </body>
+</html>
