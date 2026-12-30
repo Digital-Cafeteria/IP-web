@@ -1,0 +1,208 @@
+.auth-card {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+}
+
+.form-group {
+    margin-bottom: var(--space-2);
+}
+
+.auth-card label,
+.profile-layout label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.auth-card input,
+.auth-card select,
+.profile-layout input,
+.profile-layout select {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.profile-layout input:focus,
+.profile-layout select:focus {
+    border-color: var(--primary);
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    font-size: 1.1rem;
+    padding: 0.3rem;
+    cursor: pointer;
+}
+
+.error {
+    display: none;
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+input:user-invalid,
+input.show-error {
+    border-color: var(--danger);
+}
+
+input:user-invalid ~ .error,
+.password-wrap:has(input:user-invalid) + .error,
+input.show-error ~ .error,
+.password-wrap:has(input.show-error) + .error {
+    display: block;
+}
+
+.hint {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.form-error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-2);
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.check input {
+    width: auto;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: var(--space-2);
+}
+
+.success {
+    display: none;
+    background: #e3f4ea;
+    color: var(--success);
+    border: 1px solid var(--success);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.success:target,
+.success.show {
+    display: block;
+}
+
+.profile-layout {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: var(--space-3);
+}
+
+.profile-summary {
+    text-align: center;
+    align-self: start;
+}
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto var(--space-2);
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.profile-summary h1 {
+    margin-bottom: 0.3rem;
+}
+
+.profile-summary p {
+    color: var(--muted);
+}
+
+.profile-summary .btn {
+    margin-top: var(--space-2);
+}
+
+.profile-forms {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.profile-forms h2 {
+    margin-bottom: var(--space-2);
+}
+
+.fields {
+    display: grid;
+    column-gap: var(--space-2);
+}
+
+@media (min-width: 600px) {
+    .fields {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 800px) {
+    .profile-layout {
+        grid-template-columns: 260px 1fr;
+    }
+}
+
+.auth-logo {
+    margin: 0 auto var(--space-2);
+}
+
+.auth-card h1,
+.auth-card > p {
+    text-align: center;
+}

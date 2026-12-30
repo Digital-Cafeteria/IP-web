@@ -1,0 +1,271 @@
+
+/* KITCHEN DISPLAY SYSTEM */
+
+.kitchen-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.kitchen-banner h1 {
+    margin-bottom: var(--space-1);
+}
+
+.kitchen-banner p {
+    color: var(--muted);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e1f4e7;
+    color: var(--success);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--success);
+    border-radius: 50%;
+}
+
+/* STATION SELECTION */
+
+.station-section {
+    margin-bottom: var(--space-3);
+}
+
+.station-section h2 {
+    margin-bottom: var(--space-2);
+}
+
+.station-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.station-btn {
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.station-btn.active,
+.station-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ORDER SUMMARY */
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    text-align: center;
+}
+
+.summary-card h3 {
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.summary-card p {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ORDER SECTION */
+
+.orders-section {
+    margin-bottom: var(--space-4);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: var(--space-2);
+}
+
+/* ORDER CARDS */
+
+.order-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--warning);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-card[hidden] {
+    display: none;
+}
+
+.order-card.preparing {
+    border-left-color: var(--accent);
+}
+
+.order-card.ready {
+    border-left-color: var(--success);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.order-header h3 {
+    font-size: 1.1rem;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.pending-label {
+    background: #fff0d6;
+    color: var(--warning);
+}
+
+.preparing-label {
+    background: #fff4cc;
+    color: #805000;
+}
+
+.ready-label {
+    background: #dff4e5;
+    color: var(--success);
+}
+
+.order-time {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.order-items {
+    margin: 5px 0;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.order-items p {
+    margin: 5px 0;
+}
+
+/* TIMER INDICATORS */
+
+.timer {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--success);
+}
+
+.timer.green {
+    color: var(--success);
+}
+
+.timer.yellow {
+    color: var(--warning);
+}
+
+.timer.red {
+    color: var(--danger);
+}
+
+.completed-label {
+    color: var(--success);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ACTION BUTTONS */
+
+.order-action {
+    width: 100%;
+    margin-top: auto;
+    min-height: 46px;
+}
+
+.order-card.ready .order-action {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+/* EMPTY STATE */
+
+.empty-message {
+    text-align: center;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .order-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kitchen-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    main {
+        padding: var(--space-3) var(--space-2);
+    }
+}

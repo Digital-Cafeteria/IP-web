@@ -1,0 +1,330 @@
+
+.assembly-banner {
+    background: var(--primary);
+    color: #fff;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.assembly-banner .eyebrow {
+    color: #e5f2eb;
+}
+
+.assembly-banner h1 {
+    margin-bottom: 0.5rem;
+}
+
+.assembly-banner p {
+    max-width: 650px;
+}
+
+.live-label {
+    background: var(--accent);
+    color: var(--text);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+}
+
+.summary-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.station-overview,
+.orders-section {
+    margin-bottom: var(--space-4);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+}
+
+.section-heading > p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.station-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.station-overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+}
+
+.station-overview-card > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.station-overview-card h3 {
+    font-size: 1rem;
+}
+
+.station-overview-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-top: 0.7rem;
+}
+
+.station-overview-card p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.overview-indicator {
+    background: #fff0d1;
+    color: var(--warning);
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.overview-indicator.station-complete {
+    background: #e1f3e7;
+    color: var(--success);
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.assembly-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2);
+    min-width: 0;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+}
+
+.order-number {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.order-header h3 {
+    margin: 0.25rem 0;
+}
+
+.order-header p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-progress {
+    background: #fff0d1;
+    color: var(--warning);
+}
+
+.status-ready {
+    background: #e1f3e7;
+    color: var(--success);
+}
+
+.status-completed {
+    background: #e7edf0;
+    color: var(--muted);
+}
+
+.station-checklist {
+    border-top: 1px solid var(--border);
+}
+
+.station-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.station-state {
+    color: var(--warning);
+    font-weight: 700;
+}
+
+.station-row:has(.station-state) .station-state {
+    color: var(--warning);
+}
+
+.station-action {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.station-action:hover:not(:disabled) {
+    background: var(--primary);
+    color: #fff;
+}
+
+.station-action:disabled {
+    background: #e1f3e7;
+    border-color: #c5e5d0;
+    color: var(--success);
+    cursor: default;
+}
+
+.assembly-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding-top: var(--space-2);
+}
+
+.assembly-message {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.pickup-action {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+}
+
+.pickup-action:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.pickup-action:disabled {
+    background: #dce5e0;
+    border-color: #dce5e0;
+    color: #6b7972;
+    cursor: not-allowed;
+}
+
+.assembly-card[data-status="completed"] {
+    opacity: 0.75;
+}
+
+@media (max-width: 800px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: var(--space-2);
+    }
+
+    .station-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-header {
+        flex-direction: column;
+    }
+
+    .station-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .station-row .station-action {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .assembly-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pickup-action {
+        width: 100%;
+    }
+}
