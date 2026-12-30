@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Campus Cafeteria</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
+    <link rel="stylesheet" href="../css/ordering.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="../customer/customer-home.html">Campus Cafeteria</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="../customer/customer-home.html">Home</a>
+            <a href="../customer/menu.html">Menu</a>
+            <a href="cart.html">My Cart</a>
+            <a href="order-tracking.html">My Orders</a>
+            <a href="feedback.html" aria-current="page">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a class="staff-only" href="../kitchen/kitchen-station.html" hidden>Kitchen Station</a>
+            <a class="staff-only" href="../kitchen/master-assembly.html" hidden>Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>Feedback &amp; Ratings</h1>
+            <p>Tell us about your meal and service to help us improve.</p>
+        </section>
+
+        <div class="ordering-layout">
+            <section class="card">
+                <h2>Share Your Experience</h2>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback-order">Order Reference</label>
+                        <select id="feedback-order" name="orderId"></select>
+                    </div>
+
+                    <fieldset class="rating-options">
+                        <legend>Your Rating</legend>
+                        <label><input type="radio" name="rating" value="5" required> ★★★★★</label>
+                        <label><input type="radio" name="rating" value="4"> ★★★★</label>
+                        <label><input type="radio" name="rating" value="3"> ★★★</label>
+                        <label><input type="radio" name="rating" value="2"> ★★</label>
+                        <label><input type="radio" name="rating" value="1"> ★</label>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="feedback-comment">Comments</label>
+                        <textarea id="feedback-comment" name="comment" rows="4" placeholder="What did you enjoy? What could we improve?" required></textarea>
+                    </div>
+
+                    <p class="success" id="feedback-status" role="status" hidden></p>
+                    <button type="submit" class="btn btn-block">Submit Feedback</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Recent Feedback</h2>
+                <div id="feedback-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/catalog.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="feedback.js"></script>
+</body>
+</html>

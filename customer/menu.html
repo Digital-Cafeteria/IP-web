@@ -15,8 +15,13 @@
         <nav class="site-nav" aria-label="Main">
             <a href="customer-home.html">Home</a>
             <a href="menu.html" aria-current="page">Menu</a>
-            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../ordering/cart.html">My Cart<span id="cart-count" hidden>0</span></a>
+            <a href="../ordering/order-tracking.html">My Orders</a>
+            <a href="../ordering/feedback.html">Feedback</a>
             <a href="../authentication/profile.html">Profile</a>
+            <a class="staff-only" href="../kitchen/kitchen-station.html" hidden>Kitchen Station</a>
+            <a class="staff-only" href="../kitchen/master-assembly.html" hidden>Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
         </nav>
     </header>
 
@@ -25,6 +30,7 @@
         <section class="page-banner">
             <h1>Our Menu</h1>
             <p>Explore our delicious foods and refreshing drinks available at Campus Cafeteria.</p>
+            <p id="cart-feedback" role="status" hidden></p>
         </section>
 
         <section class="search-section">
@@ -293,6 +299,8 @@
         <h3>Ingredients</h3>
         <p id="dialog-ingredients"></p>
 
+        <button type="button" id="dialog-add-to-cart">Add to Cart</button>
+
         <hr>
 
         <section id="rating-section">
@@ -333,6 +341,9 @@
         <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
     </footer>
 
+    <script src="../js/catalog.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/nav.js"></script>
     <script src="../js/menu.js"></script>
 
 </body>

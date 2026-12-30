@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Campus Cafeteria</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
+    <link rel="stylesheet" href="../css/ordering.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="../customer/customer-home.html">Campus Cafeteria</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="../customer/customer-home.html">Home</a>
+            <a href="../customer/menu.html">Menu</a>
+            <a href="cart.html">My Cart</a>
+            <a href="order-tracking.html">My Orders</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a class="staff-only" href="../kitchen/kitchen-station.html" hidden>Kitchen Station</a>
+            <a class="staff-only" href="../kitchen/master-assembly.html" hidden>Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>Order Confirmation</h1>
+            <p>Keep your order reference handy for tracking and pickup.</p>
+        </section>
+
+        <p class="ordering-message" id="no-order" hidden>
+            No recent order found. <a href="../customer/menu.html">Browse the menu</a> to place an order.
+        </p>
+
+        <section class="card confirmation" id="confirmation-card" hidden>
+            <span class="confirmation-badge" aria-hidden="true">&#10003;</span>
+            <h2>Thank you for your order!</h2>
+            <p>Your order has been sent to the kitchen.</p>
+
+            <div class="order-reference">
+                <span>Order Reference</span>
+                <strong id="confirmation-reference">#0000</strong>
+            </div>
+
+            <dl class="summary-list" id="confirmation-details"></dl>
+
+            <div class="confirmation-actions">
+                <a class="btn" id="track-link" href="order-tracking.html">Track My Order</a>
+                <a class="btn btn-outline" id="feedback-link" href="feedback.html">Leave Feedback</a>
+                <a class="btn btn-outline" href="../customer/menu.html">Back to Menu</a>
+                <a class="btn btn-outline staff-only" href="../kitchen/kitchen-station.html" hidden>Open Kitchen Display</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/catalog.js"></script>
+    <script src="../js/orders.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="order-confirmation.js"></script>
+</body>
+</html>
