@@ -44,10 +44,14 @@
             </ul>
         </section>
 
-        <section id="menu-controls" class="menu-controls">
-            <div class="menu-controls-row">
-                <button type="button" id="show-all-btn">Show All</button>
+        <section id="menu-controls" class="menu-controls" aria-label="Menu filters and sorting">
+            <div id="dietary-filters">
+                <button type="button" class="dietary-filter active" data-diet="all">All</button>
+                <button type="button" class="dietary-filter" data-diet="vegetarian">Vegetarian</button>
+                <button type="button" class="dietary-filter" data-diet="non-vegetarian">Non-Vegetarian</button>
+            </div>
 
+            <div class="menu-controls-row">
                 <div class="sort-control">
                     <label for="sort-price">Sort by Price:</label>
                     <select id="sort-price">
@@ -56,16 +60,8 @@
                         <option value="high-low">Highest to Lowest</option>
                     </select>
                 </div>
-            </div>
 
-            <div class="dietary-group">
-                <h3>Dietary Preferences</h3>
-
-                <div id="dietary-filters">
-                    <button type="button" class="dietary-filter active" data-diet="all">All</button>
-                    <button type="button" class="dietary-filter" data-diet="vegetarian">Vegetarian</button>
-                    <button type="button" class="dietary-filter" data-diet="non-vegetarian">Non-Vegetarian</button>
-                </div>
+                <button type="button" id="show-all-btn">Show All</button>
             </div>
         </section>
 

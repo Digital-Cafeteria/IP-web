@@ -514,9 +514,13 @@ article.out-of-stock .view-details-btn {
 
 #menu-controls,
 .menu-controls {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
     background-color: var(--white);
-    padding: 20px;
+    padding: 14px 18px;
     margin: 25px 0;
     border-radius: 12px;
     border: 1px solid var(--border);
@@ -526,7 +530,7 @@ article.out-of-stock .view-details-btn {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px 24px;
+    gap: 16px;
 }
 
 .sort-control {
@@ -571,19 +575,10 @@ article.out-of-stock .view-details-btn {
     border-color: var(--primary);
 }
 
-.dietary-group {
-    margin-top: 18px;
-}
-
-.dietary-group h3 {
-    color: var(--primary);
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
 #dietary-filters {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
 }
 
@@ -593,6 +588,7 @@ article.out-of-stock .view-details-btn {
     border-radius: 6px;
     background-color: var(--white);
     color: var(--primary);
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
