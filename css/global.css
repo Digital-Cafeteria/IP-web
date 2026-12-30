@@ -16,7 +16,7 @@
     --space-3:1.5rem;
     --space-4:2rem;
     --radius:10px;
-    --font:"segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 *{ 
     box-sizing:border-box;
@@ -97,6 +97,7 @@ main{
     display:inline-block;
     font:inherit;
     font-weight:600;
+    padding:0.6rem 1.2rem;
     border:2px solid var(--primary);
     border-radius:var(--radius);
     background:var(--primary);
@@ -108,13 +109,18 @@ main{
 
 .btn:hover{
     background:var(--primary-dark);
+    border-color:var(--primary-dark);
     color:#fff;
 }
 
 .btn-outline{
     background:transparent;
-    color:#fff;
+    color:var(--primary);
+}
 
+.btn-outline:hover{
+    background:var(--primary);
+    color:#fff;
 }
 .btn-block{
     width:100%;
