@@ -1,0 +1,297 @@
+
+/* KITCHEN DISPLAY SYSTEM */
+
+.kitchen-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.kitchen-banner h1 {
+    margin-bottom: var(--space-1);
+}
+
+.kitchen-banner p {
+    color: var(--muted);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e1f4e7;
+    color: var(--success);
+    padding: 0.6rem 1.1rem;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--success);
+    border-radius: 50%;
+}
+
+/* STATION SELECTION */
+
+.station-section {
+    margin-bottom: var(--space-3);
+}
+
+.station-section h2 {
+    margin-bottom: var(--space-2);
+}
+
+.station-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.station-btn {
+    min-height: 54px;
+    padding: 0.8rem 1.8rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--primary);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.station-btn.active,
+.station-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ORDER SUMMARY */
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    text-align: center;
+}
+
+.summary-card:nth-child(2) {
+    border-top-color: var(--accent);
+}
+
+.summary-card:nth-child(3) {
+    border-top-color: var(--success);
+}
+
+.summary-card h3 {
+    color: var(--muted);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.summary-card p {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ORDER SECTION */
+
+.orders-section {
+    margin-bottom: var(--space-4);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-3);
+}
+
+/* ORDER CARDS */
+
+.order-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--accent);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.order-card[hidden] {
+    display: none;
+}
+
+.order-card.preparing {
+    border-left-color: var(--accent);
+}
+
+.order-card.ready {
+    border-left-color: var(--success);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.order-header h3 {
+    font-size: 1.45rem;
+}
+
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pending-label {
+    background: #fff0d6;
+    color: var(--accent);
+}
+
+.preparing-label {
+    background: #fff4cc;
+    color: #805000;
+}
+
+.ready-label {
+    background: #dff4e5;
+    color: var(--success);
+}
+
+.order-time {
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.order-items {
+    margin: 5px 0;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.order-items p {
+    margin: 6px 0;
+    font-size: 1.1rem;
+}
+
+/* TIMER INDICATORS */
+
+.timer {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--success);
+    background: #e1f4e7;
+}
+
+.timer.green {
+    color: var(--success);
+    background: #e1f4e7;
+}
+
+.timer.yellow {
+    color: var(--accent);
+    background: #fff0d6;
+}
+
+.timer.red {
+    color: var(--danger);
+    background: #fde8e6;
+}
+
+.completed-label {
+    color: var(--success);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* ACTION BUTTONS */
+
+.order-action {
+    width: 100%;
+    margin-top: auto;
+    min-height: 56px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.order-card.ready .order-action {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+/* EMPTY STATE */
+
+.empty-message {
+    text-align: center;
+    padding: var(--space-4);
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .order-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kitchen-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    main {
+        padding: var(--space-3) var(--space-2);
+    }
+}
