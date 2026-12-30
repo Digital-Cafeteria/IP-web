@@ -17,7 +17,6 @@
             <a href="menu.html" aria-current="page">Menu</a>
             <a href="../ordering/cart.html">My Cart</a>
             <a href="../authentication/profile.html">Profile</a>
-            <a href="../authentication/login.html" id="auth-nav-link">Log in</a>
         </nav>
     </header>
 
@@ -338,21 +337,6 @@
         <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
     </footer>
 
-    <script>
-        (function () {
-            var authLink = document.getElementById("auth-nav-link");
-            if (!authLink) return;
-            try {
-                var saved = localStorage.getItem("cafeteriaSession") || sessionStorage.getItem("cafeteriaSession");
-                if (!saved) return;
-                authLink.textContent = "Log out";
-                authLink.addEventListener("click", function () {
-                    localStorage.removeItem("cafeteriaSession");
-                    sessionStorage.removeItem("cafeteriaSession");
-                });
-            } catch (e) {}
-        })();
-    </script>
     <script src="../js/menu.js"></script>
 
 </body>

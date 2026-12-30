@@ -16,7 +16,6 @@
             <a href="menu.html">Menu</a>
             <a href="../ordering/cart.html">My Cart</a>
             <a href="../authentication/profile.html">Profile</a>
-            <a href="../authentication/login.html" id="auth-nav-link">Log in</a>
         </nav>
     </header>
 
@@ -159,15 +158,6 @@
                 if (user && user.name) {
                     document.getElementById("welcome-message").textContent =
                         "Welcome to Campus Cafeteria, " + user.name.split(" ")[0] + "!";
-                }
-
-                var authLink = document.getElementById("auth-nav-link");
-                if (authLink) {
-                    authLink.textContent = "Log out";
-                    authLink.addEventListener("click", function () {
-                        localStorage.removeItem("cafeteriaSession");
-                        sessionStorage.removeItem("cafeteriaSession");
-                    });
                 }
             } catch (e) {}
         })();
