@@ -1,0 +1,244 @@
+
+const foodItems = {
+    1: {
+        name: "Beyaynetu",
+        image: "images/Beyaynetu.jpg",
+        description: "A traditional Ethiopian meal served with different vegetable and meat stews on injera.",
+        price: "170 ETB",
+        availability: "Available",
+        ingredients: "Injera, lentils, cabbage, potatoes, vegetables and different stews."
+    },
+    2: {
+        name: "Burger",
+        image: "images/burger.jpg",
+        description: "A delicious sandwich made with a burger patty, fresh vegetables and sauce.",
+        price: "200 ETB",
+        availability: "Available",
+        ingredients: "Burger bun, beef patty, lettuce, tomato, onion and sauce."
+    },
+    3: {
+        name: "Doro",
+        image: "images/doro.jpg",
+        description: "A traditional Ethiopian spicy chicken stew commonly served with injera.",
+        price: "250 ETB",
+        availability: "Available",
+        ingredients: "Chicken, onion, berbere, butter, garlic, spices and eggs."
+    },
+    4: {
+        name: "Ertib",
+        image: "images/ertib.jpg",
+        description: "A traditional Ethiopian food prepared with local ingredients and spices.",
+        price: "150 ETB",
+        availability: "Available",
+        ingredients: "Local grains, spices, vegetables and other traditional ingredients."
+    },
+    5: {
+        name: "Firfir",
+        image: "images/firfir.jpg",
+        description: "A popular Ethiopian dish made with pieces of injera mixed with spicy sauce.",
+        price: "120 ETB",
+        availability: "Available",
+        ingredients: "Injera, berbere, onion, oil or butter and spices."
+    },
+    6: {
+        name: "Kitfo",
+        image: "images/kitfo.jpg",
+        description: "A traditional Ethiopian dish made from minced beef seasoned with spices and butter.",
+        price: "280 ETB",
+        availability: "Available",
+        ingredients: "Minced beef, mitmita, spiced butter and traditional herbs."
+    },
+    7: {
+        name: "Lasagna",
+        image: "images/lasagna.jpg",
+        description: "A baked Italian dish made with layers of pasta, sauce and cheese.",
+        price: "220 ETB",
+        availability: "Available",
+        ingredients: "Lasagna sheets, minced meat, tomato sauce, cheese and spices."
+    },
+    8: {
+        name: "Misir",
+        image: "images/misir.jpg",
+        description: "A traditional Ethiopian spicy lentil stew usually served with injera.",
+        price: "130 ETB",
+        availability: "Available",
+        ingredients: "Red lentils, onion, berbere, garlic, oil and spices."
+    },
+    9: {
+        name: "Pasta",
+        image: "images/pasta.jpg",
+        description: "A popular meal made with pasta noodles served with a flavorful sauce.",
+        price: "140 ETB",
+        availability: "Available",
+        ingredients: "Pasta, tomato sauce, onion, oil and spices."
+    },
+    10: {
+        name: "Pizza",
+        image: "images/pizza.jpg",
+        description: "A baked dish made with a dough base, sauce, cheese and toppings.",
+        price: "230 ETB",
+        availability: "Available",
+        ingredients: "Pizza dough, tomato sauce, cheese, vegetables and toppings."
+    },
+    11: {
+        name: "Tegabino",
+        image: "images/tegabino.jpg",
+        description: "A traditional Ethiopian stew prepared with chickpea flour and spices.",
+        price: "160 ETB",
+        availability: "Available",
+        ingredients: "Chickpea flour, berbere, onion, garlic, oil and spices."
+    },
+    12: {
+        name: "Tibs",
+        image: "images/tibs.jpg",
+        description: "A traditional Ethiopian dish made with sautéed pieces of meat and spices.",
+        price: "240 ETB",
+        availability: "Available",
+        ingredients: "Beef, onion, tomato, green pepper, butter and spices."
+    },
+    13: {
+        name: "Water",
+        image: "images/water.jpg",
+        description: "Clean drinking water to keep you refreshed and hydrated.",
+        price: "20 ETB",
+        availability: "Available",
+        ingredients: "Purified drinking water."
+    },
+    14: {
+        name: "Coca-Cola",
+        image: "images/coca.jpg",
+        description: "A popular carbonated soft drink served chilled.",
+        price: "40 ETB",
+        availability: "Available",
+        ingredients: "Carbonated water, sugar, caramel color, flavorings and caffeine."
+    },
+    15: {
+        name: "Pepsi",
+        image: "images/pepsi.jpg",
+        description: "A refreshing carbonated soft drink with a sweet cola flavor.",
+        price: "40 ETB",
+        availability: "Available",
+        ingredients: "Carbonated water, sugar, caramel color, flavorings and caffeine."
+    },
+    16: {
+        name: "Sprite",
+        image: "images/sprite.jpg",
+        description: "A refreshing lemon-lime flavored carbonated soft drink.",
+        price: "40 ETB",
+        availability: "Available",
+        ingredients: "Carbonated water, sugar, lemon-lime flavorings and citric acid."
+    },
+    17: {
+        name: "Mirinda",
+        image: "images/mirinda.jpg",
+        description: "A sweet and refreshing fruit-flavored carbonated soft drink.",
+        price: "40 ETB",
+        availability: "Available",
+        ingredients: "Carbonated water, sugar, fruit flavorings, colors and citric acid."
+    },
+    18: {
+        name: "Ambo",
+        image: "images/ambo.jpg",
+        description: "A popular Ethiopian naturally carbonated mineral water.",
+        price: "35 ETB",
+        availability: "Available",
+        ingredients: "Natural mineral water with dissolved carbon dioxide."
+    },
+    19: {
+        name: "Juice",
+        image: "images/juice.jpg",
+        description: "A refreshing fruit drink served chilled.",
+        price: "60 ETB",
+        availability: "Available",
+        ingredients: "Fruit, water and optional sugar depending on the juice."
+    },
+    20: {
+        name: "Coffee",
+        image: "images/coffee.jpg",
+        description: "A freshly prepared hot beverage made from roasted coffee beans.",
+        price: "40 ETB",
+        availability: "Available",
+        ingredients: "Ground coffee beans and water."
+    },
+    21: {
+        name: "Tea",
+        image: "images/tea.jpg",
+        description: "A warm and comforting beverage made by brewing tea leaves.",
+        price: "30 ETB",
+        availability: "Available",
+        ingredients: "Tea leaves, hot water and optional sugar or milk."
+    },
+    22: {
+        name: "Macchiato",
+        image: "images/Macchiato.jpg",
+        description: "A coffee beverage made with espresso and a small amount of milk.",
+        price: "50 ETB",
+        availability: "Available",
+        ingredients: "Espresso coffee and steamed milk."
+    }
+};
+
+const dialog = document.getElementById("food-dialog");
+const dialogName = document.getElementById("dialog-name");
+const dialogImage = document.getElementById("dialog-image");
+const dialogDescription = document.getElementById("dialog-description");
+const dialogPrice = document.getElementById("dialog-price");
+const dialogAvailability = document.getElementById("dialog-availability");
+const dialogIngredients = document.getElementById("dialog-ingredients");
+const closeDialog = document.getElementById("close-dialog");
+const favoritesList = document.getElementById("favorites-list");
+const favoritesMessage = document.querySelector("#favorites > p");
+
+document.addEventListener("click", function(event) {
+    const detailsButton = event.target.closest(".view-details-btn");
+
+    if (detailsButton) {
+        const item = foodItems[detailsButton.dataset.itemId];
+
+        if (item) {
+            dialogName.textContent = item.name;
+            dialogImage.src = item.image;
+            dialogImage.alt = item.name;
+            dialogDescription.textContent = item.description;
+            dialogPrice.textContent = "Price: " + item.price;
+            dialogAvailability.textContent = "Availability: " + item.availability;
+            dialogIngredients.textContent = item.ingredients;
+
+            dialog.showModal();
+        }
+    }
+
+    const favoriteButton = event.target.closest(".favorite-btn");
+
+    if (favoriteButton) {
+        const itemId = favoriteButton.dataset.itemId;
+        const originalCard = favoriteButton.closest("article");
+        const existingFavorite = favoritesList.querySelector(`[data-favorite-id="${itemId}"]`);
+
+        if (existingFavorite) {
+            existingFavorite.remove();
+            favoriteButton.classList.remove("active");
+            favoriteButton.textContent = "♡";
+        } else {
+            const favoriteCard = originalCard.cloneNode(true);
+            favoriteCard.dataset.favoriteId = itemId;
+            favoriteCard.querySelector(".favorite-btn").remove();
+
+            favoritesList.appendChild(favoriteCard);
+            favoriteButton.classList.add("active");
+            favoriteButton.textContent = "♥";
+        }
+
+        favoritesMessage.style.display = favoritesList.children.length ? "none" : "block";
+    }
+});
+
+closeDialog.addEventListener("click", function() {
+    dialog.close();
+});
+
+dialog.addEventListener("click", function(event) {
+    if (event.target === dialog) {
+        dialog.close();
+    }
+});

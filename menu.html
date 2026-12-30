@@ -13,7 +13,6 @@
     <header>
         <nav>
             <h2>AASTU Cafeteria</h2>
-
             <ul>
                 <li><a href="customer-home.html">Home</a></li>
                 <li><a href="menu.html">Menu</a></li>
@@ -27,29 +26,19 @@
 
         <section>
             <h1>Our Menu</h1>
-
-            <p>
-                Explore our delicious foods and refreshing drinks
-                available at AASTU Cafeteria.
-            </p>
+            <p>Explore our delicious foods and refreshing drinks available at AASTU Cafeteria.</p>
         </section>
 
         <section>
             <h2>Find Your Favorite Food or Drink</h2>
-
             <form action="menu.html" method="get">
-                <input
-                    type="search"
-                    name="search"
-                    placeholder="Search for food or drink..."
-                >
+                <input type="search" name="search" placeholder="Search for food or drink...">
                 <button type="submit">Search</button>
             </form>
         </section>
 
         <section>
             <h2>Browse Our Menu</h2>
-
             <ul>
                 <li><a href="#foods">Food Menu</a></li>
                 <li><a href="#drinks">Drinks Menu</a></li>
@@ -267,27 +256,19 @@
 
         <section id="favorites">
             <h2>My Favorites</h2>
-
             <p>Your favorite food and drinks will appear here.</p>
-
-            <div id="favorites-list">
-            </div>
+            <div id="favorites-list"></div>
         </section>
 
         <dialog id="food-dialog">
+            <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
             <h2 id="dialog-name"></h2>
-
-            <img id="dialog-image" src="" alt="" width="200">
-
+            <img id="dialog-image" src="" alt="">
             <p id="dialog-description"></p>
-
             <p id="dialog-price"></p>
-
             <p id="dialog-availability"></p>
-
-            <button type="button" id="close-dialog">
-                Close
-            </button>
+            <h3>Ingredients</h3>
+            <p id="dialog-ingredients"></p>
         </dialog>
 
     </main>
@@ -295,6 +276,8 @@
     <footer>
         <p>&copy; 2026 AASTU Cafeteria. All rights reserved.</p>
     </footer>
+
+    <script src="menu.js"></script>
 
 </body>
 </html>
