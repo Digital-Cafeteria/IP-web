@@ -188,8 +188,16 @@ const dialogIngredients = document.getElementById("dialog-ingredients");
 const closeDialog = document.getElementById("close-dialog");
 const favoritesList = document.getElementById("favorites-list");
 const favoritesMessage = document.querySelector("#favorites > p");
+const showAllButton = document.getElementById("show-all-btn");
+const sortPrice = document.getElementById("sort-price");
 
 let favorites = JSON.parse(localStorage.getItem("cafeteriaFavorites")) || [];
+
+const originalOrder = new Map();
+
+document.querySelectorAll("#foods article, #drinks article").forEach(function(card, index) {
+    originalOrder.set(card, index);
+});
 
 function saveFavorites() {
     localStorage.setItem("cafeteriaFavorites", JSON.stringify(favorites));
@@ -258,8 +266,8 @@ function displayAvailability() {
         if (!status) {
             status = document.createElement("span");
             status.classList.add("availability-badge");
-           card.prepend(status);
-            }
+            card.prepend(status);
+        }
 
         status.textContent = item.availability;
         status.className = "availability-badge";
@@ -310,6 +318,41 @@ function displayFavorites() {
     favoritesMessage.style.display = favoritesList.children.length ? "none" : "block";
 }
 
+function sortMenu() {
+    const sortValue = sortPrice.value;
+
+    const sections = [
+        document.getElementById("foods"),
+        document.getElementById("drinks")
+    ];
+
+    sections.forEach(function(section) {
+        const cards = Array.from(section.querySelectorAll("article"));
+
+        cards.sort(function(cardA, cardB) {
+            const idA = cardA.querySelector(".view-details-btn").dataset.itemId;
+            const idB = cardB.querySelector(".view-details-btn").dataset.itemId;
+
+            const priceA = parseFloat(foodItems[idA].price);
+            const priceB = parseFloat(foodItems[idB].price);
+
+            if (sortValue === "low-high") {
+                return priceA - priceB;
+            }
+
+            if (sortValue === "high-low") {
+                return priceB - priceA;
+            }
+
+            return originalOrder.get(cardA) - originalOrder.get(cardB);
+        });
+
+        cards.forEach(function(card) {
+            section.appendChild(card);
+        });
+    });
+}
+
 document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
@@ -345,6 +388,14 @@ document.addEventListener("click", function(event) {
         saveFavorites();
         displayFavorites();
     }
+});
+
+showAllButton.addEventListener("click", function() {
+    window.location.href = "menu.html";
+});
+
+sortPrice.addEventListener("change", function() {
+    sortMenu();
 });
 
 closeDialog.addEventListener("click", function() {

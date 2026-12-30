@@ -614,3 +614,70 @@ main > h1 {
 article.out-of-stock {
     opacity: 0.7;
 }
+
+#menu-controls {
+    background-color: #F5F3E9;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 1px solid #D9DED5;
+}
+
+#menu-controls h2 {
+    color: #174C3C;
+    margin-bottom: 15px;
+}
+
+#show-all-btn {
+    background-color: #174C3C;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+#show-all-btn:hover {
+    background-color: #6B9B72;
+}
+
+#menu-controls label {
+    color: #252525;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+#sort-price {
+    padding: 10px 15px;
+    border: 1px solid #D9DED5;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #252525;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#sort-price:focus {
+    outline: 2px solid #6B9B72;
+    border-color: #174C3C;
+}
+
+@media (max-width: 600px) {
+    #menu-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    #show-all-btn {
+        margin-right: 0;
+    }
+
+    #sort-price {
+        width: 100%;
+    }
+}
