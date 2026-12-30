@@ -159,10 +159,14 @@
                 email: account.email,
                 userid: account.userid || "",
                 phone: account.phone || "",
-                diet: account.diet || "No preference"
+                diet: account.diet || "No preference",
+                role: account.role || "customer"
             }, remember);
 
-            window.location.href = HOME_URL;
+            const next = params.get("next");
+            window.location.href = next && next.indexOf("..") === 0
+                ? next
+                : HOME_URL;
         });
     }
 
@@ -175,6 +179,7 @@
         const passwordInput = document.getElementById("password");
         const confirmInput = document.getElementById("confirm");
         const strengthEl = document.getElementById("strength");
+        const roleSelect = document.getElementById("role");
         const registerError = document.getElementById("register-error");
 
         function syncConfirm() {
@@ -252,6 +257,7 @@
                 email: email,
                 phone: phoneInput.value.trim(),
                 diet: "No preference",
+                role: roleSelect ? roleSelect.value : "customer",
                 password: passwordInput.value
             });
             saveUsers(users);
@@ -300,8 +306,9 @@
             if (nameDisplay && merged.name) nameDisplay.textContent = merged.name;
             if (avatarDisplay && merged.name) avatarDisplay.textContent = getInitials(merged.name);
             if (metaDisplay) {
+                const roleLabel = merged.role === "staff" ? "Staff" : "Student";
                 metaDisplay.textContent = merged.userid
-                    ? "Student, ID " + merged.userid
+                    ? roleLabel + ", ID " + merged.userid
                     : (merged.email || "");
             }
         }
@@ -310,14 +317,15 @@
             event.preventDefault();
             if (!profileForm.reportValidity()) return;
 
+            const currentSession = getSession();
             const updated = {
                 name: nameInput.value.trim(),
                 email: emailInput.value.trim(),
                 phone: phoneInput.value.trim(),
-                diet: dietSelect.value
+                diet: dietSelect.value,
+                role: (currentSession && currentSession.role) || "customer"
             };
 
-            const currentSession = getSession();
             if (currentSession) {
                 const users = getUsers();
                 const idx = users.findIndex(function (u) {
@@ -338,7 +346,8 @@
             if (avatarDisplay) avatarDisplay.textContent = getInitials(updated.name);
             if (metaDisplay) {
                 const uid = (currentSession && currentSession.userid) || "";
-                metaDisplay.textContent = uid ? "Student, ID " + uid : updated.email;
+                const roleLabel = updated.role === "staff" ? "Staff" : "Student";
+                metaDisplay.textContent = uid ? roleLabel + ", ID " + uid : updated.email;
             }
 
             showSuccess(savedMsg, "Your changes are saved.");
