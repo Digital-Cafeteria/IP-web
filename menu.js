@@ -411,6 +411,50 @@ function displayReviews(itemId) {
     });
 }
 
+function displayCardRatings() {
+    const cards = document.querySelectorAll("#foods article, #drinks article");
+
+    cards.forEach(function(card) {
+        const detailsButton = card.querySelector(".view-details-btn");
+
+        if (!detailsButton) return;
+
+        const itemId = detailsButton.dataset.itemId;
+        const itemReviews = reviews[itemId] || [];
+
+        let ratingDisplay = card.querySelector(".card-rating");
+
+        if (!ratingDisplay) {
+            ratingDisplay = document.createElement("p");
+            ratingDisplay.classList.add("card-rating");
+
+            const price = Array.from(card.querySelectorAll("p")).find(function(paragraph) {
+                return paragraph.textContent.includes("ETB");
+            });
+
+            if (price) {
+                price.insertAdjacentElement("afterend", ratingDisplay);
+            } else {
+                card.appendChild(ratingDisplay);
+            }
+        }
+
+        if (itemReviews.length === 0) {
+            ratingDisplay.textContent = "☆ No ratings yet";
+        } else {
+            const totalRating = itemReviews.reduce(function(total, review) {
+                return total + Number(review.rating);
+            }, 0);
+
+            const average = totalRating / itemReviews.length;
+
+            ratingDisplay.textContent =
+                "★ " + average.toFixed(1) + " (" + itemReviews.length +
+                (itemReviews.length === 1 ? " review)" : " reviews)");
+        }
+    });
+}
+
 document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
@@ -478,6 +522,7 @@ reviewForm.addEventListener("submit", function(event) {
 
     saveReviews();
     displayReviews(currentItemId);
+    displayCardRatings();
     reviewForm.reset();
 });
 
@@ -502,3 +547,4 @@ dialog.addEventListener("click", function(event) {
 displayAvailability();
 filterMenu();
 displayFavorites();
+displayCardRatings();
