@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Home | Campus Cafeteria</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="customer-home.html">Campus Cafeteria</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="customer-home.html" aria-current="page">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../ordering/order-tracking.html">My Orders</a>
+            <a href="../ordering/feedback.html">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a class="staff-only" href="../kitchen/kitchen-station.html" hidden>Kitchen Station</a>
+            <a class="staff-only" href="../kitchen/master-assembly.html" hidden>Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1 id="welcome-message">Welcome to Campus Cafeteria!</h1>
+
+            <p>
+                Welcome to our cafeteria. Explore a variety of delicious meals,
+                check food prices, and find your favorite dishes.
+            </p>
+
+            <a href="menu.html">Explore Our Menu</a>
+        </section>
+
+        <section class="search-section">
+            <h2>Find Your Favorite Food</h2>
+
+            <form class="search-form" action="menu.html" method="get">
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search for something you want to eat"
+                    aria-label="Search for food or drink"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section class="category-section">
+            <h2>Food Categories</h2>
+
+            <ul class="category-list">
+                <li>
+                    <a href="menu.html?category=breakfast">Breakfast</a>
+                </li>
+
+                <li>
+                    <a href="menu.html?category=lunch-dinner">Lunch and Dinner</a>
+                </li>
+
+                <li>
+                    <a href="menu.html?category=hot-drinks">Hot Drinks</a>
+                </li>
+
+                <li>
+                    <a href="menu.html?category=soft-drinks">Soft Drinks</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="popular-section">
+            <h2>Popular Foods</h2>
+
+            <div class="popular-grid">
+                <a href="menu.html?item=1#foods">
+                    <article>
+                        <h3>Beyaynetu</h3>
+
+                        <img
+                            src="../images/Beyaynetu.jpg"
+                            alt="Beyaynetu"
+                            width="200"
+                            height="150"
+                        >
+
+                        <p>
+                            Traditional Ethiopian mixed platter served with a variety
+                            of flavorful stews and vegetables.
+                        </p>
+
+                        <p>Price: 170 ETB</p>
+                    </article>
+                </a>
+
+                <a href="menu.html?item=9#foods">
+                    <article>
+                        <h3>Pasta</h3>
+
+                        <img
+                            src="../images/pasta.jpg"
+                            alt="Pasta"
+                            width="200"
+                            height="150"
+                        >
+
+                        <p>
+                            Delicious pasta served with rich sauce and flavorful spices.
+                        </p>
+
+                        <p>Price: 140 ETB</p>
+                    </article>
+                </a>
+
+                <a href="menu.html?item=11#foods">
+                    <article>
+                        <h3>Tegabino</h3>
+
+                        <img
+                            src="../images/tegabino.jpg"
+                            alt="Tegabino"
+                            width="200"
+                            height="150"
+                        >
+
+                        <p>
+                            Traditional Ethiopian chickpea stew served in a clay pot.
+                        </p>
+
+                        <p>Price: 160 ETB</p>
+                    </article>
+                </a>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Explore Our Menu</h2>
+
+            <p>
+                Discover all the delicious meals available at Campus Cafeteria.
+            </p>
+
+            <a href="menu.html">View Full Menu</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/nav.js"></script>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("cafeteriaSession") || sessionStorage.getItem("cafeteriaSession");
+                if (!saved) return;
+                var user = JSON.parse(saved);
+
+                if (user && user.name) {
+                    document.getElementById("welcome-message").textContent =
+                        "Welcome to Campus Cafeteria, " + user.name.split(" ")[0] + "!";
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+</body>
+</html>

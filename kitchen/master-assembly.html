@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Assembly | Campus Cafeteria</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
+    <link rel="stylesheet" href="../css/master-assembly.css">
+
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/orders.js" defer></script>
+    <script src="../js/nav.js" defer></script>
+    <script src="../js/master-assembly.js" defer></script>
+</head>
+<body data-staff-page>
+
+    <header class="site-header">
+        <a class="logo" href="../customer/customer-home.html">Campus Cafeteria</a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="../customer/customer-home.html">Home</a>
+            <a href="../customer/menu.html">Menu</a>
+            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../ordering/order-tracking.html">My Orders</a>
+            <a href="../ordering/feedback.html">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a href="kitchen-station.html">Kitchen Station</a>
+            <a href="master-assembly.html" aria-current="page">Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
+        </nav>
+    </header>
+
+    <section class="card access-denied" id="access-denied" hidden>
+        <h1>Staff Access Required</h1>
+        <p>Sign in with a kitchen staff account to view the Master Assembly Dashboard.</p>
+        <a class="btn" href="../authentication/login.html">Log in as staff</a>
+    </section>
+
+    <main>
+        <section class="assembly-banner">
+            <div>
+                <p class="eyebrow">Kitchen Management</p>
+                <h1>Master Assembly Dashboard</h1>
+                <p>Monitor station progress and confirm orders before sending them to pickup.</p>
+            </div>
+            <span class="live-label">Live Orders</span>
+        </section>
+
+        <section class="summary-grid" aria-label="Order summary">
+            <article class="summary-card">
+                <span>Active Orders</span>
+                <strong id="active-count">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>In Progress</span>
+                <strong id="progress-count">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Ready for Pickup</span>
+                <strong id="pickup-count">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Completed</span>
+                <strong id="completed-count">0</strong>
+            </article>
+        </section>
+
+        <section class="station-overview">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Station Overview</p>
+                    <h2>Kitchen Station Status</h2>
+                </div>
+                <p>Ready batches are counted automatically.</p>
+            </div>
+
+            <div class="station-overview-grid">
+                <article class="station-overview-card">
+                    <div>
+                        <h3>Grill Station</h3>
+                        <span class="overview-indicator" id="grill-indicator">Waiting</span>
+                    </div>
+                    <strong id="grill-batch">0</strong>
+                    <p>Ready batches</p>
+                </article>
+
+                <article class="station-overview-card">
+                    <div>
+                        <h3>Beverage Station</h3>
+                        <span class="overview-indicator" id="beverage-indicator">Waiting</span>
+                    </div>
+                    <strong id="beverage-batch">0</strong>
+                    <p>Ready batches</p>
+                </article>
+
+                <article class="station-overview-card">
+                    <div>
+                        <h3>Cold Prep Station</h3>
+                        <span class="overview-indicator" id="cold-indicator">Waiting</span>
+                    </div>
+                    <strong id="cold-batch">0</strong>
+                    <p>Ready batches</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="orders-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Order Coordination</p>
+                    <h2>Order Assembly</h2>
+                </div>
+                <p id="total-orders">0 orders displayed</p>
+            </div>
+
+            <div class="orders-grid" id="assembly-orders"></div>
+            <p class="ordering-message" id="no-orders" hidden>No orders yet. New customer orders appear here automatically.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Campus Cafeteria System · Kitchen Management</p>
+    </footer>
+
+</body>
+</html>
