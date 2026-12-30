@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Station | Campus Cafeteria</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/kitchen.css">
+
+    <script src="../js/kitchen.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="../customer/customer-home.html">
+            Campus Cafeteria
+        </a>
+
+        <nav class="site-nav" aria-label="Kitchen navigation">
+            <a href="kitchen-station.html" aria-current="page">Kitchen Station</a>
+            <a href="master-assembly.html">Master Assembly</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="kitchen-banner">
+            <div>
+                <h1>Kitchen Display System</h1>
+                <p>Manage incoming orders and monitor kitchen preparation.</p>
+            </div>
+            <span class="system-status">
+                <span class="status-dot"></span>
+                Kitchen Active
+            </span>
+        </section>
+
+        <!-- Station Selection -->
+        <section class="station-section">
+            <h2>Kitchen Stations</h2>
+
+            <div class="station-list">
+                <button class="station-btn active" data-station="grill" type="button">
+                    Grill
+                </button>
+
+                <button class="station-btn" data-station="beverage" type="button">
+                    Beverage
+                </button>
+
+                <button class="station-btn" data-station="cold" type="button">
+                    Cold Prep
+                </button>
+            </div>
+        </section>
+
+        <!-- Order Summary -->
+        <section class="order-summary" aria-label="Order summary">
+
+            <article class="summary-card">
+                <h3>Pending</h3>
+                <p id="pending-count">0</p>
+            </article>
+
+            <article class="summary-card">
+                <h3>Preparing</h3>
+                <p id="preparing-count">0</p>
+            </article>
+
+            <article class="summary-card">
+                <h3>Ready</h3>
+                <p id="ready-count">0</p>
+            </article>
+
+        </section>
+
+        <!-- Orders -->
+        <section class="orders-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="station-title">Grill Station Orders</h2>
+                    <p id="order-total">0 orders</p>
+                </div>
+            </div>
+
+            <div class="orders-grid" id="orders-container">
+
+                <!-- GRILL ORDERS -->
+
+                <article class="order-card"
+                    data-station="grill"
+                    data-status="pending"
+                    data-minutes="8">
+
+                    <div class="order-header">
+                        <h3>Order #1042</h3>
+                        <span class="status pending-label">Pending</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:30 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>2x</strong> Burger</p>
+                        <p><strong>1x</strong> Pizza</p>
+                    </div>
+
+                    <p class="timer">
+                        Waiting: <span class="timer-value">08:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="start">
+                        Start Preparing
+                    </button>
+                </article>
+
+                <article class="order-card"
+                    data-station="grill"
+                    data-status="preparing"
+                    data-minutes="5">
+
+                    <div class="order-header">
+                        <h3>Order #1043</h3>
+                        <span class="status preparing-label">Preparing</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:34 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>1x</strong> Tibs</p>
+                        <p><strong>2x</strong> Kitfo</p>
+                    </div>
+
+                    <p class="timer">
+                        Preparing: <span class="timer-value">05:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="ready">
+                        Mark as Ready
+                    </button>
+                </article>
+
+                <article class="order-card"
+                    data-station="grill"
+                    data-status="pending"
+                    data-minutes="2">
+
+                    <div class="order-header">
+                        <h3>Order #1044</h3>
+                        <span class="status pending-label">Pending</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:38 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>1x</strong> Burger</p>
+                        <p><strong>1x</strong> Lasagna</p>
+                    </div>
+
+                    <p class="timer">
+                        Waiting: <span class="timer-value">02:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="start">
+                        Start Preparing
+                    </button>
+                </article>
+
+                <!-- BEVERAGE ORDERS -->
+
+                <article class="order-card"
+                    data-station="beverage"
+                    data-status="pending"
+                    data-minutes="3"
+                    hidden>
+
+                    <div class="order-header">
+                        <h3>Order #1045</h3>
+                        <span class="status pending-label">Pending</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:40 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>2x</strong> Fresh Juice</p>
+                        <p><strong>1x</strong> Coffee</p>
+                    </div>
+
+                    <p class="timer">
+                        Waiting: <span class="timer-value">03:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="start">
+                        Start Preparing
+                    </button>
+                </article>
+
+                <article class="order-card"
+                    data-station="beverage"
+                    data-status="preparing"
+                    data-minutes="6"
+                    hidden>
+
+                    <div class="order-header">
+                        <h3>Order #1046</h3>
+                        <span class="status preparing-label">Preparing</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:36 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>1x</strong> Tea</p>
+                        <p><strong>2x</strong> Smoothie</p>
+                    </div>
+
+                    <p class="timer">
+                        Preparing: <span class="timer-value">06:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="ready">
+                        Mark as Ready
+                    </button>
+                </article>
+
+                <!-- COLD PREP ORDERS -->
+
+                <article class="order-card"
+                    data-station="cold"
+                    data-status="pending"
+                    data-minutes="4"
+                    hidden>
+
+                    <div class="order-header">
+                        <h3>Order #1047</h3>
+                        <span class="status pending-label">Pending</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:42 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>1x</strong> Salad</p>
+                        <p><strong>2x</strong> Sandwich</p>
+                    </div>
+
+                    <p class="timer">
+                        Waiting: <span class="timer-value">04:00</span>
+                    </p>
+
+                    <button class="btn order-action" type="button" data-action="start">
+                        Start Preparing
+                    </button>
+                </article>
+
+                <article class="order-card"
+                    data-station="cold"
+                    data-status="ready"
+                    data-minutes="7"
+                    hidden>
+
+                    <div class="order-header">
+                        <h3>Order #1048</h3>
+                        <span class="status ready-label">Ready</span>
+                    </div>
+
+                    <p class="order-time">Received: 12:35 PM</p>
+
+                    <div class="order-items">
+                        <p><strong>1x</strong> Fruit Bowl</p>
+                        <p><strong>1x</strong> Salad</p>
+                    </div>
+
+                    <p class="timer">
+                        Completed: <span class="timer-value">07:00</span>
+                    </p>
+
+                    <span class="completed-label">Preparation complete</span>
+                </article>
+
+            </div>
+
+            <p class="empty-message" id="empty-message" hidden>
+                No orders currently assigned to this station.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
