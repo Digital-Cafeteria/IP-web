@@ -1,15 +1,15 @@
 const foodItems = {
     1: {
         name: "Beyaynetu",
-        image: "images/Beyaynetu.jpg",
-        description: "A traditional Ethiopian meal served with different vegetable and meat stews on injera.",
+        image: "../images/Beyaynetu.jpg",
+        description: "A traditional Ethiopian meal served with a variety of flavorful vegetable stews on injera.",
         price: "170 ETB",
         availability: "Available",
         ingredients: "Injera, lentils, cabbage, potatoes, vegetables and different stews."
     },
     2: {
         name: "Burger",
-        image: "images/burger.jpg",
+        image: "../images/burger.jpg",
         description: "A delicious sandwich made with a burger patty, fresh vegetables and sauce.",
         price: "200 ETB",
         availability: "Available",
@@ -17,7 +17,7 @@ const foodItems = {
     },
     3: {
         name: "Doro",
-        image: "images/doro.jpg",
+        image: "../images/doro.jpg",
         description: "A traditional Ethiopian spicy chicken stew commonly served with injera.",
         price: "250 ETB",
         availability: "Available",
@@ -25,7 +25,7 @@ const foodItems = {
     },
     4: {
         name: "Ertib",
-        image: "images/ertib.jpg",
+        image: "../images/ertib.jpg",
         description: "A traditional Ethiopian food prepared with local ingredients and spices.",
         price: "150 ETB",
         availability: "Available",
@@ -33,7 +33,7 @@ const foodItems = {
     },
     5: {
         name: "Firfir",
-        image: "images/firfir.jpg",
+        image: "../images/firfir.jpg",
         description: "A popular Ethiopian dish made with pieces of injera mixed with spicy sauce.",
         price: "120 ETB",
         availability: "Available",
@@ -41,7 +41,7 @@ const foodItems = {
     },
     6: {
         name: "Kitfo",
-        image: "images/kitfo.jpg",
+        image: "../images/kitfo.jpg",
         description: "A traditional Ethiopian dish made from minced beef seasoned with spices and butter.",
         price: "280 ETB",
         availability: "Available",
@@ -49,7 +49,7 @@ const foodItems = {
     },
     7: {
         name: "Lasagna",
-        image: "images/lasagna.jpg",
+        image: "../images/lasagna.jpg",
         description: "A baked Italian dish made with layers of pasta, sauce and cheese.",
         price: "220 ETB",
         availability: "Available",
@@ -57,7 +57,7 @@ const foodItems = {
     },
     8: {
         name: "Misir",
-        image: "images/misir.jpg",
+        image: "../images/misir.jpg",
         description: "A traditional Ethiopian spicy lentil stew usually served with injera.",
         price: "130 ETB",
         availability: "Available",
@@ -65,7 +65,7 @@ const foodItems = {
     },
     9: {
         name: "Pasta",
-        image: "images/pasta.jpg",
+        image: "../images/pasta.jpg",
         description: "A popular meal made with pasta noodles served with a flavorful sauce.",
         price: "140 ETB",
         availability: "Available",
@@ -73,15 +73,15 @@ const foodItems = {
     },
     10: {
         name: "Pizza",
-        image: "images/pizza.jpg",
+        image: "../images/pizza.jpg",
         description: "A baked dish made with a dough base, sauce, cheese and toppings.",
         price: "230 ETB",
         availability: "Available",
-        ingredients: "Pizza dough, tomato sauce, cheese, vegetables and toppings."
+        ingredients: "Pizza dough, tomato sauce, mozzarella cheese, bell peppers, onions, and mushrooms."
     },
     11: {
         name: "Tegabino",
-        image: "images/tegabino.jpg",
+        image: "../images/tegabino.jpg",
         description: "A traditional Ethiopian stew prepared with chickpea flour and spices.",
         price: "160 ETB",
         availability: "Available",
@@ -89,7 +89,7 @@ const foodItems = {
     },
     12: {
         name: "Tibs",
-        image: "images/tibs.jpg",
+        image: "../images/tibs.jpg",
         description: "A traditional Ethiopian dish made with sautéed pieces of meat and spices.",
         price: "240 ETB",
         availability: "Available",
@@ -97,7 +97,7 @@ const foodItems = {
     },
     13: {
         name: "Water",
-        image: "images/water.jpg",
+        image: "../images/water.jpg",
         description: "Clean drinking water to keep you refreshed and hydrated.",
         price: "20 ETB",
         availability: "Available",
@@ -105,7 +105,7 @@ const foodItems = {
     },
     14: {
         name: "Coca-Cola",
-        image: "images/coca.jpg",
+        image: "../images/coca.jpg",
         description: "A popular carbonated soft drink served chilled.",
         price: "40 ETB",
         availability: "Available",
@@ -113,7 +113,7 @@ const foodItems = {
     },
     15: {
         name: "Pepsi",
-        image: "images/pepsi.jpg",
+        image: "../images/pepsi.jpg",
         description: "A refreshing carbonated soft drink with a sweet cola flavor.",
         price: "40 ETB",
         availability: "Available",
@@ -121,7 +121,7 @@ const foodItems = {
     },
     16: {
         name: "Sprite",
-        image: "images/sprite.jpg",
+        image: "../images/sprite.jpg",
         description: "A refreshing lemon-lime flavored carbonated soft drink.",
         price: "40 ETB",
         availability: "Available",
@@ -129,7 +129,7 @@ const foodItems = {
     },
     17: {
         name: "Mirinda",
-        image: "images/mirinda.jpg",
+        image: "../images/mirinda.jpg",
         description: "A sweet and refreshing fruit-flavored carbonated soft drink.",
         price: "40 ETB",
         availability: "Available",
@@ -137,7 +137,7 @@ const foodItems = {
     },
     18: {
         name: "Ambo",
-        image: "images/ambo.jpg",
+        image: "../images/ambo.jpg",
         description: "A popular Ethiopian naturally carbonated mineral water.",
         price: "35 ETB",
         availability: "Available",
@@ -145,7 +145,7 @@ const foodItems = {
     },
     19: {
         name: "Juice",
-        image: "images/juice.jpg",
+        image: "../images/juice.jpg",
         description: "A refreshing fruit drink served chilled.",
         price: "60 ETB",
         availability: "Available",
@@ -153,7 +153,7 @@ const foodItems = {
     },
     20: {
         name: "Coffee",
-        image: "images/coffee.jpg",
+        image: "../images/coffee.jpg",
         description: "A freshly prepared hot beverage made from roasted coffee beans.",
         price: "40 ETB",
         availability: "Available",
@@ -161,7 +161,7 @@ const foodItems = {
     },
     21: {
         name: "Tea",
-        image: "images/tea.jpg",
+        image: "../images/tea.jpg",
         description: "A warm and comforting beverage made by brewing tea leaves.",
         price: "30 ETB",
         availability: "Available",
@@ -169,7 +169,7 @@ const foodItems = {
     },
     22: {
         name: "Macchiato",
-        image: "images/Macchiato.jpg",
+        image: "../images/Macchiato.jpg",
         description: "A coffee beverage made with espresso and a small amount of milk.",
         price: "50 ETB",
         availability: "Available",
@@ -376,7 +376,12 @@ function displayFavorites() {
             const favoriteButton = favoriteCard.querySelector(".favorite-btn");
 
             if (favoriteButton) {
-                favoriteButton.remove();
+                favoriteButton.textContent = "♥";
+                favoriteButton.classList.add("active");
+                favoriteButton.setAttribute(
+                    "aria-label",
+                    "Remove " + favoriteButton.dataset.itemName + " from favorites"
+                );
             }
 
             favoritesList.appendChild(favoriteCard);
@@ -384,6 +389,7 @@ function displayFavorites() {
     });
 
     favoritesMessage.style.display = favoritesList.children.length ? "none" : "block";
+    displayCardRatings();
 }
 
 function sortMenu() {
@@ -467,7 +473,7 @@ function displayReviews(itemId) {
 }
 
 function displayCardRatings() {
-    const cards = document.querySelectorAll("#foods article, #drinks article");
+    const cards = document.querySelectorAll("#foods article, #drinks article, #favorites-list article");
 
     cards.forEach(function(card) {
         const detailsButton = card.querySelector(".view-details-btn");

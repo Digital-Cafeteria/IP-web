@@ -3,66 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Menu | AASTU Cafeteria</title>
-    <link rel="stylesheet" href="customer-menu.css">
+    <title>Customer Menu | Campus Cafeteria</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
 </head>
 
 <body>
 
-    <header>
-        <nav>
-            <h2>AASTU Cafeteria</h2>
-            <ul>
-                <li><a href="customer-home.html">Home</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="cart.html">My Cart</a></li>
-                <li><a href="profile.html">Profile</a></li>
-            </ul>
+    <header class="site-header">
+        <a class="logo" href="customer-home.html">Campus Cafeteria</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="customer-home.html">Home</a>
+            <a href="menu.html" aria-current="page">Menu</a>
+            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a href="../authentication/login.html" id="auth-nav-link">Log in</a>
         </nav>
     </header>
 
     <main>
 
-        <section>
+        <section class="page-banner">
             <h1>Our Menu</h1>
-            <p>Explore our delicious foods and refreshing drinks available at AASTU Cafeteria.</p>
+            <p>Explore our delicious foods and refreshing drinks available at Campus Cafeteria.</p>
         </section>
 
-        <section>
+        <section class="search-section">
             <h2>Find Your Favorite Food or Drink</h2>
-            <form action="menu.html" method="get">
-                <input type="search" name="search" placeholder="Search for food or drink...">
+            <form class="search-form" action="menu.html" method="get">
+                <input type="search" name="search" placeholder="Search for food or drink..." aria-label="Search for food or drink">
                 <button type="submit">Search</button>
             </form>
         </section>
 
-        <section>
+        <section class="quick-links-section">
             <h2>Browse Our Menu</h2>
-            <ul>
+            <ul class="category-list">
                 <li><a href="#foods">Food Menu</a></li>
                 <li><a href="#drinks">Drinks Menu</a></li>
                 <li><a href="#favorites">My Favorites</a></li>
             </ul>
         </section>
 
-        <section id="menu-controls">
-            <h2>Menu Options</h2>
+        <section id="menu-controls" class="menu-controls">
+            <div class="menu-controls-row">
+                <button type="button" id="show-all-btn">Show All</button>
 
-            <button type="button" id="show-all-btn">Show All</button>
+                <div class="sort-control">
+                    <label for="sort-price">Sort by Price:</label>
+                    <select id="sort-price">
+                        <option value="default">Default Order</option>
+                        <option value="low-high">Lowest to Highest</option>
+                        <option value="high-low">Highest to Lowest</option>
+                    </select>
+                </div>
+            </div>
 
-            <label for="sort-price">Sort by Price:</label>
-            <select id="sort-price">
-                <option value="default">Default Order</option>
-                <option value="low-high">Lowest to Highest</option>
-                <option value="high-low">Highest to Lowest</option>
-            </select>
+            <div class="dietary-group">
+                <h3>Dietary Preferences</h3>
 
-            <h3>Dietary Preferences</h3>
-
-            <div id="dietary-filters">
-                <button type="button" class="dietary-filter active" data-diet="all">All</button>
-                <button type="button" class="dietary-filter" data-diet="vegetarian">Vegetarian</button>
-                <button type="button" class="dietary-filter" data-diet="non-vegetarian">Non-Vegetarian</button>
+                <div id="dietary-filters">
+                    <button type="button" class="dietary-filter active" data-diet="all">All</button>
+                    <button type="button" class="dietary-filter" data-diet="vegetarian">Vegetarian</button>
+                    <button type="button" class="dietary-filter" data-diet="non-vegetarian">Non-Vegetarian</button>
+                </div>
             </div>
         </section>
 
@@ -71,7 +75,7 @@
 
             <article data-categories="lunch-dinner" data-diet="vegetarian">
                 <h3>Beyaynetu</h3>
-                <img src="images/Beyaynetu.jpg" alt="Beyaynetu" width="200" height="150">
+                <img src="../images/Beyaynetu.jpg" alt="Beyaynetu" width="200" height="150">
                 <p>Traditional Ethiopian mixed platter served with a variety of stews and vegetables.</p>
                 <p>Price: 170 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="1">View Details</button>
@@ -80,7 +84,7 @@
 
             <article data-categories="lunch-dinner" data-diet="non-vegetarian">
                 <h3>Burger</h3>
-                <img src="images/burger.jpg" alt="Burger" width="200" height="150">
+                <img src="../images/burger.jpg" alt="Burger" width="200" height="150">
                 <p>Delicious burger served with fresh vegetables and tasty sauce.</p>
                 <p>Price: 200 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="2">View Details</button>
@@ -89,7 +93,7 @@
 
             <article data-categories="lunch-dinner" data-diet="non-vegetarian">
                 <h3>Doro</h3>
-                <img src="images/doro.jpg" alt="Doro" width="200" height="150">
+                <img src="../images/doro.jpg" alt="Doro" width="200" height="150">
                 <p>Traditional Ethiopian chicken stew prepared with flavorful spices.</p>
                 <p>Price: 250 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="3">View Details</button>
@@ -98,7 +102,7 @@
 
             <article data-categories="lunch-dinner" data-diet="vegetarian">
                 <h3>Ertib</h3>
-                <img src="images/ertib.jpg" alt="Ertib" width="200" height="150">
+                <img src="../images/ertib.jpg" alt="Ertib" width="200" height="150">
                 <p>Traditional Ethiopian dish prepared with flavorful ingredients.</p>
                 <p>Price: 150 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="4">View Details</button>
@@ -107,7 +111,7 @@
 
             <article data-categories="breakfast" data-diet="vegetarian">
                 <h3>Firfir</h3>
-                <img src="images/firfir.jpg" alt="Firfir" width="200" height="150">
+                <img src="../images/firfir.jpg" alt="Firfir" width="200" height="150">
                 <p>Traditional Ethiopian dish made with pieces of injera mixed with spicy sauce.</p>
                 <p>Price: 120 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="5">View Details</button>
@@ -116,16 +120,16 @@
 
             <article data-categories="lunch-dinner" data-diet="non-vegetarian">
                 <h3>Kitfo</h3>
-                <img src="images/kitfo.jpg" alt="Kitfo" width="200" height="150">
+                <img src="../images/kitfo.jpg" alt="Kitfo" width="200" height="150">
                 <p>Traditional Ethiopian minced beef dish seasoned with spiced butter and herbs.</p>
                 <p>Price: 280 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="6">View Details</button>
                 <button type="button" class="favorite-btn" data-item-id="6" data-item-name="Kitfo" aria-label="Add Kitfo to favorites">♡</button>
             </article>
 
-            <article data-categories="lunch-dinner" data-diet="vegetarian">
+            <article data-categories="lunch-dinner" data-diet="non-vegetarian">
                 <h3>Lasagna</h3>
-                <img src="images/lasagna.jpg" alt="Lasagna" width="200" height="150">
+                <img src="../images/lasagna.jpg" alt="Lasagna" width="200" height="150">
                 <p>Layers of pasta prepared with rich sauce and cheese.</p>
                 <p>Price: 220 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="7">View Details</button>
@@ -134,7 +138,7 @@
 
             <article data-categories="lunch-dinner" data-diet="vegetarian">
                 <h3>Misir</h3>
-                <img src="images/misir.jpg" alt="Misir" width="200" height="150">
+                <img src="../images/misir.jpg" alt="Misir" width="200" height="150">
                 <p>Traditional Ethiopian red lentil stew prepared with berbere spices.</p>
                 <p>Price: 130 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="8">View Details</button>
@@ -143,7 +147,7 @@
 
             <article data-categories="breakfast lunch-dinner" data-diet="vegetarian">
                 <h3>Pasta</h3>
-                <img src="images/pasta.jpg" alt="Pasta" width="200" height="150">
+                <img src="../images/pasta.jpg" alt="Pasta" width="200" height="150">
                 <p>Delicious pasta served with rich sauce and flavorful spices.</p>
                 <p>Price: 140 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="9">View Details</button>
@@ -152,7 +156,7 @@
 
             <article data-categories="lunch-dinner" data-diet="vegetarian">
                 <h3>Pizza</h3>
-                <img src="images/pizza.jpg" alt="Pizza" width="200" height="150">
+                <img src="../images/pizza.jpg" alt="Pizza" width="200" height="150">
                 <p>Freshly prepared pizza topped with cheese and delicious ingredients.</p>
                 <p>Price: 230 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="10">View Details</button>
@@ -161,7 +165,7 @@
 
             <article data-categories="lunch-dinner" data-diet="vegetarian">
                 <h3>Tegabino</h3>
-                <img src="images/tegabino.jpg" alt="Tegabino" width="200" height="150">
+                <img src="../images/tegabino.jpg" alt="Tegabino" width="200" height="150">
                 <p>Traditional Ethiopian chickpea stew served in a clay pot.</p>
                 <p>Price: 160 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="11">View Details</button>
@@ -170,7 +174,7 @@
 
             <article data-categories="lunch-dinner" data-diet="non-vegetarian">
                 <h3>Tibs</h3>
-                <img src="images/tibs.jpg" alt="Tibs" width="200" height="150">
+                <img src="../images/tibs.jpg" alt="Tibs" width="200" height="150">
                 <p>Traditional Ethiopian dish made with sautéed meat, onions, and spices.</p>
                 <p>Price: 240 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="12">View Details</button>
@@ -184,7 +188,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Water</h3>
-                <img src="images/water.jpg" alt="Water" width="200" height="150">
+                <img src="../images/water.jpg" alt="Water" width="200" height="150">
                 <p>Fresh drinking water to keep you refreshed.</p>
                 <p>Price: 20 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="13">View Details</button>
@@ -193,7 +197,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Coca-Cola</h3>
-                <img src="images/coca.jpg" alt="Coca-Cola" width="200" height="150">
+                <img src="../images/coca.jpg" alt="Coca-Cola" width="200" height="150">
                 <p>Refreshing Coca-Cola soft drink.</p>
                 <p>Price: 40 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="14">View Details</button>
@@ -202,7 +206,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Pepsi</h3>
-                <img src="images/pepsi.jpg" alt="Pepsi" width="200" height="150">
+                <img src="../images/pepsi.jpg" alt="Pepsi" width="200" height="150">
                 <p>Refreshing Pepsi soft drink.</p>
                 <p>Price: 40 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="15">View Details</button>
@@ -211,7 +215,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Sprite</h3>
-                <img src="images/sprite.jpg" alt="Sprite" width="200" height="150">
+                <img src="../images/sprite.jpg" alt="Sprite" width="200" height="150">
                 <p>Refreshing lemon-lime flavored soft drink.</p>
                 <p>Price: 40 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="16">View Details</button>
@@ -220,7 +224,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Mirinda</h3>
-                <img src="images/mirinda.jpg" alt="Mirinda" width="200" height="150">
+                <img src="../images/mirinda.jpg" alt="Mirinda" width="200" height="150">
                 <p>Refreshing fruit-flavored soft drink.</p>
                 <p>Price: 40 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="17">View Details</button>
@@ -229,7 +233,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Ambo</h3>
-                <img src="images/ambo.jpg" alt="Ambo" width="200" height="150">
+                <img src="../images/ambo.jpg" alt="Ambo" width="200" height="150">
                 <p>Refreshing sparkling mineral water.</p>
                 <p>Price: 35 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="18">View Details</button>
@@ -238,7 +242,7 @@
 
             <article data-categories="soft-drinks">
                 <h3>Juice</h3>
-                <img src="images/juice.jpg" alt="Juice" width="200" height="150">
+                <img src="../images/juice.jpg" alt="Juice" width="200" height="150">
                 <p>Refreshing fruit juice.</p>
                 <p>Price: 60 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="19">View Details</button>
@@ -247,7 +251,7 @@
 
             <article data-categories="hot-drinks">
                 <h3>Coffee</h3>
-                <img src="images/coffee.jpg" alt="Coffee" width="200" height="150">
+                <img src="../images/coffee.jpg" alt="Coffee" width="200" height="150">
                 <p>Freshly brewed coffee with a rich aroma.</p>
                 <p>Price: 40 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="20">View Details</button>
@@ -256,7 +260,7 @@
 
             <article data-categories="hot-drinks">
                 <h3>Tea</h3>
-                <img src="images/tea.jpg" alt="Tea" width="200" height="150">
+                <img src="../images/tea.jpg" alt="Tea" width="200" height="150">
                 <p>Warm tea freshly prepared and served hot.</p>
                 <p>Price: 30 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="21">View Details</button>
@@ -265,7 +269,7 @@
 
             <article data-categories="hot-drinks">
                 <h3>Macchiato</h3>
-                <img src="images/Macchiato.jpg" alt="Macchiato" width="200" height="150">
+                <img src="../images/Macchiato.jpg" alt="Macchiato" width="200" height="150">
                 <p>Freshly prepared Ethiopian macchiato coffee.</p>
                 <p>Price: 50 ETB</p>
                 <button type="button" class="view-details-btn" data-item-id="22">View Details</button>
@@ -280,61 +284,76 @@
             <div id="favorites-list"></div>
         </section>
 
-        <dialog id="food-dialog">
-            <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
-
-            <h2 id="dialog-name"></h2>
-            <img id="dialog-image" src="" alt="">
-            <p id="dialog-description"></p>
-            <p id="dialog-price"></p>
-            <p id="dialog-availability"></p>
-
-            <h3>Ingredients</h3>
-            <p id="dialog-ingredients"></p>
-
-            <hr>
-
-            <section id="rating-section">
-                <h3>Customer Ratings & Reviews</h3>
-
-                <p id="average-rating">No ratings yet</p>
-                <p id="review-count">0 Reviews</p>
-
-                <h4>Write a Review</h4>
-
-                <form id="review-form">
-                    <label for="review-rating">Your Rating:</label>
-
-                    <select id="review-rating" required>
-                        <option value="">Select Rating</option>
-                        <option value="5">★★★★★ - Excellent</option>
-                        <option value="4">★★★★ - Very Good</option>
-                        <option value="3">★★★ - Good</option>
-                        <option value="2">★★ - Fair</option>
-                        <option value="1">★ - Poor</option>
-                    </select>
-
-                    <label for="review-text">Your Review:</label>
-
-                    <textarea id="review-text" placeholder="Write your experience..." required></textarea>
-
-                    <button type="submit">Submit Review</button>
-                </form>
-
-                <h4>Customer Reviews</h4>
-                <div id="reviews-list">
-                    <p>No reviews yet. Be the first to review!</p>
-                </div>
-            </section>
-        </dialog>
-
     </main>
 
-    <footer>
-        <p>&copy; 2026 AASTU Cafeteria. All rights reserved.</p>
+    <dialog id="food-dialog">
+        <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
+
+        <h2 id="dialog-name"></h2>
+        <img id="dialog-image" src="" alt="">
+        <p id="dialog-description"></p>
+        <p id="dialog-price"></p>
+        <p id="dialog-availability"></p>
+
+        <h3>Ingredients</h3>
+        <p id="dialog-ingredients"></p>
+
+        <hr>
+
+        <section id="rating-section">
+            <h3>Customer Ratings &amp; Reviews</h3>
+
+            <p id="average-rating">No ratings yet</p>
+            <p id="review-count">0 Reviews</p>
+
+            <h4>Write a Review</h4>
+
+            <form id="review-form">
+                <label for="review-rating">Your Rating:</label>
+
+                <select id="review-rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Fair</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+
+                <label for="review-text">Your Review:</label>
+
+                <textarea id="review-text" placeholder="Write your experience..." required></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+
+            <h4>Customer Reviews</h4>
+            <div id="reviews-list">
+                <p>No reviews yet. Be the first to review!</p>
+            </div>
+        </section>
+    </dialog>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Cafeteria. All rights reserved.</p>
     </footer>
 
-    <script src="menu.js"></script>
+    <script>
+        (function () {
+            var authLink = document.getElementById("auth-nav-link");
+            if (!authLink) return;
+            try {
+                var saved = localStorage.getItem("cafeteriaSession") || sessionStorage.getItem("cafeteriaSession");
+                if (!saved) return;
+                authLink.textContent = "Log out";
+                authLink.addEventListener("click", function () {
+                    localStorage.removeItem("cafeteriaSession");
+                    sessionStorage.removeItem("cafeteriaSession");
+                });
+            } catch (e) {}
+        })();
+    </script>
+    <script src="../js/menu.js"></script>
 
 </body>
 </html>
