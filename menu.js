@@ -216,6 +216,7 @@ function saveReviews() {
     localStorage.setItem("cafeteriaReviews", JSON.stringify(reviews));
 }
 
+
 function filterMenu() {
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
@@ -230,10 +231,22 @@ function filterMenu() {
     let visibleItems = 0;
 
     allItems.forEach(function(card) {
+        const detailsButton = card.querySelector(".view-details-btn");
+        const itemId = detailsButton.dataset.itemId;
+        const item = foodItems[itemId];
+
         const categories = card.dataset.categories.split(" ");
-        const name = card.querySelector("h3").textContent.toLowerCase();
+
+        const searchableText = (
+            item.name + " " +
+            item.description + " " +
+            item.ingredients
+        ).toLowerCase();
+
         const matchesCategory = !category || categories.includes(category);
-        const matchesSearch = !search || name.includes(search.toLowerCase().trim());
+
+        const matchesSearch = !search ||
+            searchableText.includes(search.trim().toLowerCase());
 
         const isVisible = matchesCategory && matchesSearch;
 
@@ -265,6 +278,8 @@ function filterMenu() {
     message.style.display = visibleItems ? "none" : "block";
 }
 
+
+
 function displayAvailability() {
     const cards = document.querySelectorAll("#foods article, #drinks article");
 
@@ -285,15 +300,27 @@ function displayAvailability() {
         status.textContent = item.availability;
         status.className = "availability-badge";
 
-        if (item.availability === "Available") {
+        const isAvailable = item.availability === "Available";
+
+        if (isAvailable) {
             status.classList.add("available");
             card.classList.remove("out-of-stock");
         } else {
             status.classList.add("out-of-stock");
             card.classList.add("out-of-stock");
         }
+
+        const buttons = card.querySelectorAll("button:not(.favorite-btn)");
+
+        buttons.forEach(function(button) {
+            if (button.classList.contains("view-details-btn")) {
+                button.disabled = !isAvailable;
+                button.textContent = isAvailable ? "View Details" : "Unavailable";
+            }
+        });
     });
 }
+
 
 function displayFavorites() {
     favoritesList.innerHTML = "";

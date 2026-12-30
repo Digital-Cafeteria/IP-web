@@ -810,3 +810,9 @@ article.out-of-stock {
     font-weight: 600;
     margin: 8px 0;
 }
+
+article.out-of-stock .view-details-btn {
+    background-color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
