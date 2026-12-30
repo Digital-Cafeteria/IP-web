@@ -1,181 +1,4 @@
-const foodItems = {
-    1: {
-        name: "Beyaynetu",
-        image: "../images/Beyaynetu.jpg",
-        description: "A traditional Ethiopian meal served with a variety of flavorful vegetable stews on injera.",
-        price: "170 ETB",
-        availability: "Available",
-        ingredients: "Injera, lentils, cabbage, potatoes, vegetables and different stews."
-    },
-    2: {
-        name: "Burger",
-        image: "../images/burger.jpg",
-        description: "A delicious sandwich made with a burger patty, fresh vegetables and sauce.",
-        price: "200 ETB",
-        availability: "Available",
-        ingredients: "Burger bun, beef patty, lettuce, tomato, onion and sauce."
-    },
-    3: {
-        name: "Doro",
-        image: "../images/doro.jpg",
-        description: "A traditional Ethiopian spicy chicken stew commonly served with injera.",
-        price: "250 ETB",
-        availability: "Available",
-        ingredients: "Chicken, onion, berbere, butter, garlic, spices and eggs."
-    },
-    4: {
-        name: "Ertib",
-        image: "../images/ertib.jpg",
-        description: "A traditional Ethiopian food prepared with local ingredients and spices.",
-        price: "150 ETB",
-        availability: "Available",
-        ingredients: "Local grains, spices, vegetables and other traditional ingredients."
-    },
-    5: {
-        name: "Firfir",
-        image: "../images/firfir.jpg",
-        description: "A popular Ethiopian dish made with pieces of injera mixed with spicy sauce.",
-        price: "120 ETB",
-        availability: "Available",
-        ingredients: "Injera, berbere, onion, oil or butter and spices."
-    },
-    6: {
-        name: "Kitfo",
-        image: "../images/kitfo.jpg",
-        description: "A traditional Ethiopian dish made from minced beef seasoned with spices and butter.",
-        price: "280 ETB",
-        availability: "Available",
-        ingredients: "Minced beef, mitmita, spiced butter and traditional herbs."
-    },
-    7: {
-        name: "Lasagna",
-        image: "../images/lasagna.jpg",
-        description: "A baked Italian dish made with layers of pasta, sauce and cheese.",
-        price: "220 ETB",
-        availability: "Available",
-        ingredients: "Lasagna sheets, minced meat, tomato sauce, cheese and spices."
-    },
-    8: {
-        name: "Misir",
-        image: "../images/misir.jpg",
-        description: "A traditional Ethiopian spicy lentil stew usually served with injera.",
-        price: "130 ETB",
-        availability: "Available",
-        ingredients: "Red lentils, onion, berbere, garlic, oil and spices."
-    },
-    9: {
-        name: "Pasta",
-        image: "../images/pasta.jpg",
-        description: "A popular meal made with pasta noodles served with a flavorful sauce.",
-        price: "140 ETB",
-        availability: "Available",
-        ingredients: "Pasta, tomato sauce, onion, oil and spices."
-    },
-    10: {
-        name: "Pizza",
-        image: "../images/pizza.jpg",
-        description: "A baked dish made with a dough base, sauce, cheese and toppings.",
-        price: "230 ETB",
-        availability: "Available",
-        ingredients: "Pizza dough, tomato sauce, mozzarella cheese, bell peppers, onions, and mushrooms."
-    },
-    11: {
-        name: "Tegabino",
-        image: "../images/tegabino.jpg",
-        description: "A traditional Ethiopian stew prepared with chickpea flour and spices.",
-        price: "160 ETB",
-        availability: "Available",
-        ingredients: "Chickpea flour, berbere, onion, garlic, oil and spices."
-    },
-    12: {
-        name: "Tibs",
-        image: "../images/tibs.jpg",
-        description: "A traditional Ethiopian dish made with sautéed pieces of meat and spices.",
-        price: "240 ETB",
-        availability: "Available",
-        ingredients: "Beef, onion, tomato, green pepper, butter and spices."
-    },
-    13: {
-        name: "Water",
-        image: "../images/water.jpg",
-        description: "Clean drinking water to keep you refreshed and hydrated.",
-        price: "20 ETB",
-        availability: "Available",
-        ingredients: "Purified drinking water."
-    },
-    14: {
-        name: "Coca-Cola",
-        image: "../images/coca.jpg",
-        description: "A popular carbonated soft drink served chilled.",
-        price: "40 ETB",
-        availability: "Available",
-        ingredients: "Carbonated water, sugar, caramel color, flavorings and caffeine."
-    },
-    15: {
-        name: "Pepsi",
-        image: "../images/pepsi.jpg",
-        description: "A refreshing carbonated soft drink with a sweet cola flavor.",
-        price: "40 ETB",
-        availability: "Available",
-        ingredients: "Carbonated water, sugar, caramel color, flavorings and caffeine."
-    },
-    16: {
-        name: "Sprite",
-        image: "../images/sprite.jpg",
-        description: "A refreshing lemon-lime flavored carbonated soft drink.",
-        price: "40 ETB",
-        availability: "Available",
-        ingredients: "Carbonated water, sugar, lemon-lime flavorings and citric acid."
-    },
-    17: {
-        name: "Mirinda",
-        image: "../images/mirinda.jpg",
-        description: "A sweet and refreshing fruit-flavored carbonated soft drink.",
-        price: "40 ETB",
-        availability: "Available",
-        ingredients: "Carbonated water, sugar, fruit flavorings, colors and citric acid."
-    },
-    18: {
-        name: "Ambo",
-        image: "../images/ambo.jpg",
-        description: "A popular Ethiopian naturally carbonated mineral water.",
-        price: "35 ETB",
-        availability: "Available",
-        ingredients: "Natural mineral water with dissolved carbon dioxide."
-    },
-    19: {
-        name: "Juice",
-        image: "../images/juice.jpg",
-        description: "A refreshing fruit drink served chilled.",
-        price: "60 ETB",
-        availability: "Available",
-        ingredients: "Fruit, water and optional sugar depending on the juice."
-    },
-    20: {
-        name: "Coffee",
-        image: "../images/coffee.jpg",
-        description: "A freshly prepared hot beverage made from roasted coffee beans.",
-        price: "40 ETB",
-        availability: "Available",
-        ingredients: "Ground coffee beans and water."
-    },
-    21: {
-        name: "Tea",
-        image: "../images/tea.jpg",
-        description: "A warm and comforting beverage made by brewing tea leaves.",
-        price: "30 ETB",
-        availability: "Available",
-        ingredients: "Tea leaves, hot water and optional sugar or milk."
-    },
-    22: {
-        name: "Macchiato",
-        image: "../images/Macchiato.jpg",
-        description: "A coffee beverage made with espresso and a small amount of milk.",
-        price: "50 ETB",
-        availability: "Available",
-        ingredients: "Espresso coffee and steamed milk."
-    }
-};
+const foodItems = window.CAFETERIA_MENU;
 
 const dialog = document.getElementById("food-dialog");
 const dialogName = document.getElementById("dialog-name");
@@ -185,6 +8,41 @@ const dialogPrice = document.getElementById("dialog-price");
 const dialogAvailability = document.getElementById("dialog-availability");
 const dialogIngredients = document.getElementById("dialog-ingredients");
 const closeDialog = document.getElementById("close-dialog");
+const dialogAddToCart = document.getElementById("dialog-add-to-cart");
+const cartCount = document.getElementById("cart-count");
+const cartFeedback = document.getElementById("cart-feedback");
+let feedbackTimer = null;
+
+function updateCartCount() {
+    const count = window.CafeteriaOrders
+        ? window.CafeteriaOrders.getCartSummary().count
+        : 0;
+    if (!cartCount) return;
+    cartCount.textContent = String(count);
+    cartCount.hidden = count === 0;
+}
+
+function showCartFeedback(message) {
+    if (!cartFeedback) return;
+    cartFeedback.textContent = message;
+    cartFeedback.hidden = false;
+    clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(function () {
+        cartFeedback.hidden = true;
+    }, 2500);
+}
+
+document.querySelectorAll("#foods article, #drinks article").forEach(function (card) {
+    const detailsButton = card.querySelector(".view-details-btn");
+    if (!detailsButton || card.querySelector(".add-to-cart-btn")) return;
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.className = "add-to-cart-btn";
+    addButton.dataset.itemId = detailsButton.dataset.itemId;
+    addButton.textContent = "Add to Cart";
+    detailsButton.insertAdjacentElement("afterend", addButton);
+});
 
 const favoritesList = document.getElementById("favorites-list");
 const favoritesMessage = document.querySelector("#favorites > p");
@@ -339,8 +197,15 @@ function displayAvailability() {
             card.classList.add("out-of-stock");
         }
 
+        const addButton = card.querySelector(".add-to-cart-btn");
+
         detailsButton.disabled = !isAvailable;
         detailsButton.textContent = isAvailable ? "View Details" : "Unavailable";
+
+        if (addButton) {
+            addButton.disabled = !isAvailable;
+            addButton.textContent = isAvailable ? "Add to Cart" : "Unavailable";
+        }
     });
 }
 
@@ -523,6 +388,15 @@ document.addEventListener("click", function(event) {
         openFoodDetails(detailsButton.dataset.itemId);
     }
 
+    const addButton = event.target.closest(".add-to-cart-btn");
+
+    if (addButton && window.CafeteriaOrders) {
+        const item = foodItems[addButton.dataset.itemId];
+        window.CafeteriaOrders.addToCart(addButton.dataset.itemId);
+        updateCartCount();
+        if (item) showCartFeedback(item.name + " added to your cart.");
+    }
+
     const favoriteButton = event.target.closest(".favorite-btn");
 
     if (favoriteButton) {
@@ -591,6 +465,18 @@ sortPrice.addEventListener("change", function() {
     sortMenu();
 });
 
+if (dialogAddToCart) {
+    dialogAddToCart.addEventListener("click", function () {
+        if (!currentItemId || !window.CafeteriaOrders) return;
+        window.CafeteriaOrders.addToCart(currentItemId);
+        updateCartCount();
+        dialog.close();
+        if (foodItems[currentItemId]) {
+            showCartFeedback(foodItems[currentItemId].name + " added to your cart.");
+        }
+    });
+}
+
 closeDialog.addEventListener("click", function() {
     dialog.close();
 });
@@ -605,6 +491,8 @@ displayAvailability();
 filterMenu();
 displayFavorites();
 displayCardRatings();
+updateCartCount();
+window.CafeteriaOrders.subscribe("cart", updateCartCount);
 
 dietaryButtons.forEach(function(button) {
     button.classList.toggle("active", button.dataset.diet === selectedDiet);

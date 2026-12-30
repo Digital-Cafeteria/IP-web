@@ -278,7 +278,7 @@ main > section > h2 {
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    padding-bottom: 65px;
+    padding-bottom: 105px;
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -335,6 +335,51 @@ main > section > h2 {
     background-color: var(--secondary);
 }
 
+.add-to-cart-btn {
+    position: absolute;
+    bottom: 60px;
+    left: 15px;
+    background-color: var(--primary-dark);
+    color: var(--white);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--primary);
+}
+
+#dialog-add-to-cart {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#dialog-add-to-cart:hover {
+    background-color: var(--primary-dark);
+}
+
+#cart-count {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background-color: var(--accent);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
 .favorite-btn {
     position: absolute;
     bottom: 12px;
@@ -386,7 +431,7 @@ main > section > h2 {
     background-color: var(--background);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px 15px 65px;
+    padding: 15px 15px 105px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -506,7 +551,8 @@ article.out-of-stock {
     opacity: 0.7;
 }
 
-article.out-of-stock .view-details-btn {
+article.out-of-stock .view-details-btn,
+article.out-of-stock .add-to-cart-btn {
     background-color: #999999;
     cursor: not-allowed;
     opacity: 0.7;
