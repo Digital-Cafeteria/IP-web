@@ -681,3 +681,124 @@ article.out-of-stock {
         width: 100%;
     }
 }
+
+
+#rating-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #D9DED5;
+}
+
+#rating-section h3 {
+    color: #174C3C;
+    margin-bottom: 15px;
+}
+
+#average-rating {
+    color: #E6A23C;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#review-count {
+    color: #6B9B72;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#review-form label {
+    color: #252525;
+    font-weight: 600;
+}
+
+#review-rating {
+    padding: 10px;
+    border: 1px solid #D9DED5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #252525;
+    font-size: 14px;
+}
+
+#review-text {
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #D9DED5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #252525;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+#review-rating:focus,
+#review-text:focus {
+    outline: 2px solid #6B9B72;
+    border-color: #174C3C;
+}
+
+#review-form button {
+    background-color: #174C3C;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#review-form button:hover {
+    background-color: #6B9B72;
+}
+
+#reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.review-card {
+    background-color: #F5F3E9;
+    border: 1px solid #D9DED5;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.review-card p:first-child {
+    color: #E6A23C;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.review-card p:nth-child(2) {
+    color: #252525;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.review-card small {
+    display: block;
+    color: #6B9B72;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    #rating-section {
+        padding-top: 15px;
+    }
+
+    #review-text {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

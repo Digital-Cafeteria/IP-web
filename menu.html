@@ -274,15 +274,56 @@
         </section>
 
         <dialog id="food-dialog">
-            <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
-            <h2 id="dialog-name"></h2>
-            <img id="dialog-image" src="" alt="">
-            <p id="dialog-description"></p>
-            <p id="dialog-price"></p>
-            <p id="dialog-availability"></p>
-            <h3>Ingredients</h3>
-            <p id="dialog-ingredients"></p>
-        </dialog>
+    <button type="button" id="close-dialog" aria-label="Close dialog">×</button>
+
+    <h2 id="dialog-name"></h2>
+    <img id="dialog-image" src="" alt="">
+    <p id="dialog-description"></p>
+    <p id="dialog-price"></p>
+    <p id="dialog-availability"></p>
+
+    <h3>Ingredients</h3>
+    <p id="dialog-ingredients"></p>
+
+    <hr>
+
+    <section id="rating-section">
+        <h3>Customer Ratings & Reviews</h3>
+
+        <p id="average-rating">No ratings yet</p>
+        <p id="review-count">0 Reviews</p>
+
+        <h4>Write a Review</h4>
+
+        <form id="review-form">
+            <label for="review-rating">Your Rating:</label>
+
+            <select id="review-rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Fair</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+            <label for="review-text">Your Review:</label>
+
+            <textarea
+                id="review-text"
+                placeholder="Write your experience..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+
+        <h4>Customer Reviews</h4>
+        <div id="reviews-list">
+            <p>No reviews yet. Be the first to review!</p>
+        </div>
+    </section>
+</dialog>
 
     </main>
 

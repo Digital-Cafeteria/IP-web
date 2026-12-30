@@ -191,7 +191,16 @@ const favoritesMessage = document.querySelector("#favorites > p");
 const showAllButton = document.getElementById("show-all-btn");
 const sortPrice = document.getElementById("sort-price");
 
+const reviewForm = document.getElementById("review-form");
+const reviewRating = document.getElementById("review-rating");
+const reviewText = document.getElementById("review-text");
+const averageRating = document.getElementById("average-rating");
+const reviewCount = document.getElementById("review-count");
+const reviewsList = document.getElementById("reviews-list");
+
 let favorites = JSON.parse(localStorage.getItem("cafeteriaFavorites")) || [];
+let reviews = JSON.parse(localStorage.getItem("cafeteriaReviews")) || {};
+let currentItemId = null;
 
 const originalOrder = new Map();
 
@@ -201,6 +210,10 @@ document.querySelectorAll("#foods article, #drinks article").forEach(function(ca
 
 function saveFavorites() {
     localStorage.setItem("cafeteriaFavorites", JSON.stringify(favorites));
+}
+
+function saveReviews() {
+    localStorage.setItem("cafeteriaReviews", JSON.stringify(reviews));
 }
 
 function filterMenu() {
@@ -353,13 +366,61 @@ function sortMenu() {
     });
 }
 
+function displayReviews(itemId) {
+    const itemReviews = reviews[itemId] || [];
+
+    reviewsList.innerHTML = "";
+
+    if (itemReviews.length === 0) {
+        averageRating.textContent = "No ratings yet";
+        reviewCount.textContent = "0 Reviews";
+        reviewsList.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
+        return;
+    }
+
+    const totalRating = itemReviews.reduce(function(total, review) {
+        return total + review.rating;
+    }, 0);
+
+    const average = totalRating / itemReviews.length;
+
+    averageRating.textContent = "★ " + average.toFixed(1) + " / 5";
+
+    reviewCount.textContent =
+        itemReviews.length + (itemReviews.length === 1 ? " Review" : " Reviews");
+
+    itemReviews.forEach(function(review) {
+        const reviewCard = document.createElement("div");
+        reviewCard.classList.add("review-card");
+
+        const rating = document.createElement("p");
+        rating.textContent =
+            "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+        const comment = document.createElement("p");
+        comment.textContent = review.comment;
+
+        const date = document.createElement("small");
+        date.textContent = review.date;
+
+        reviewCard.appendChild(rating);
+        reviewCard.appendChild(comment);
+        reviewCard.appendChild(date);
+
+        reviewsList.appendChild(reviewCard);
+    });
+}
+
 document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
     if (detailsButton) {
-        const item = foodItems[detailsButton.dataset.itemId];
+        const itemId = detailsButton.dataset.itemId;
+        const item = foodItems[itemId];
 
         if (item) {
+            currentItemId = itemId;
+
             dialogName.textContent = item.name;
             dialogImage.src = item.image;
             dialogImage.alt = item.name;
@@ -367,6 +428,9 @@ document.addEventListener("click", function(event) {
             dialogPrice.textContent = "Price: " + item.price;
             dialogAvailability.textContent = "Availability: " + item.availability;
             dialogIngredients.textContent = item.ingredients;
+
+            displayReviews(currentItemId);
+            reviewForm.reset();
 
             dialog.showModal();
         }
@@ -388,6 +452,33 @@ document.addEventListener("click", function(event) {
         saveFavorites();
         displayFavorites();
     }
+});
+
+reviewForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!currentItemId) return;
+
+    const rating = Number(reviewRating.value);
+    const comment = reviewText.value.trim();
+
+    if (rating < 1 || rating > 5 || !comment) {
+        return;
+    }
+
+    if (!reviews[currentItemId]) {
+        reviews[currentItemId] = [];
+    }
+
+    reviews[currentItemId].push({
+        rating: rating,
+        comment: comment,
+        date: new Date().toLocaleDateString()
+    });
+
+    saveReviews();
+    displayReviews(currentItemId);
+    reviewForm.reset();
 });
 
 showAllButton.addEventListener("click", function() {
