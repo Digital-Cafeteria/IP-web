@@ -189,6 +189,56 @@ const closeDialog = document.getElementById("close-dialog");
 const favoritesList = document.getElementById("favorites-list");
 const favoritesMessage = document.querySelector("#favorites > p");
 
+function filterMenu() {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    const search = params.get("search");
+
+    const foodSection = document.getElementById("foods");
+    const drinkSection = document.getElementById("drinks");
+
+    const allItems = document.querySelectorAll("#foods article, #drinks article");
+
+    let visibleFoods = 0;
+    let visibleDrinks = 0;
+    let visibleItems = 0;
+
+    allItems.forEach(function(card) {
+        const categories = card.dataset.categories.split(" ");
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const matchesCategory = !category || categories.includes(category);
+        const matchesSearch = !search || name.includes(search.toLowerCase().trim());
+
+        const isVisible = matchesCategory && matchesSearch;
+
+        card.style.display = isVisible ? "" : "none";
+
+        if (isVisible) {
+            visibleItems++;
+
+            if (card.closest("#foods")) {
+                visibleFoods++;
+            } else {
+                visibleDrinks++;
+            }
+        }
+    });
+
+    foodSection.style.display = visibleFoods ? "" : "none";
+    drinkSection.style.display = visibleDrinks ? "" : "none";
+
+    let message = document.getElementById("no-menu-results");
+
+    if (!message) {
+        message = document.createElement("p");
+        message.id = "no-menu-results";
+        foodSection.parentNode.insertBefore(message, foodSection);
+    }
+
+    message.textContent = visibleItems ? "" : "No matching food or drinks found.";
+    message.style.display = visibleItems ? "none" : "block";
+}
+
 document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
@@ -242,3 +292,5 @@ dialog.addEventListener("click", function(event) {
         dialog.close();
     }
 });
+
+filterMenu();
