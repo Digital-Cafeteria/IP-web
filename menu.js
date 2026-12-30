@@ -189,6 +189,12 @@ const closeDialog = document.getElementById("close-dialog");
 const favoritesList = document.getElementById("favorites-list");
 const favoritesMessage = document.querySelector("#favorites > p");
 
+let favorites = JSON.parse(localStorage.getItem("cafeteriaFavorites")) || [];
+
+function saveFavorites() {
+    localStorage.setItem("cafeteriaFavorites", JSON.stringify(favorites));
+}
+
 function filterMenu() {
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
@@ -196,7 +202,6 @@ function filterMenu() {
 
     const foodSection = document.getElementById("foods");
     const drinkSection = document.getElementById("drinks");
-
     const allItems = document.querySelectorAll("#foods article, #drinks article");
 
     let visibleFoods = 0;
@@ -239,6 +244,72 @@ function filterMenu() {
     message.style.display = visibleItems ? "none" : "block";
 }
 
+function displayAvailability() {
+    const cards = document.querySelectorAll("#foods article, #drinks article");
+
+    cards.forEach(function(card) {
+        const detailsButton = card.querySelector(".view-details-btn");
+        const item = foodItems[detailsButton.dataset.itemId];
+
+        if (!item) return;
+
+        let status = card.querySelector(".availability-badge");
+
+        if (!status) {
+            status = document.createElement("span");
+            status.classList.add("availability-badge");
+           card.prepend(status);
+            }
+
+        status.textContent = item.availability;
+        status.className = "availability-badge";
+
+        if (item.availability === "Available") {
+            status.classList.add("available");
+            card.classList.remove("out-of-stock");
+        } else {
+            status.classList.add("out-of-stock");
+            card.classList.add("out-of-stock");
+        }
+    });
+}
+
+function displayFavorites() {
+    favoritesList.innerHTML = "";
+
+    const favoriteButtons = document.querySelectorAll(".favorite-btn");
+
+    favoriteButtons.forEach(function(button) {
+        const itemId = button.dataset.itemId;
+
+        if (favorites.includes(itemId)) {
+            button.classList.add("active");
+            button.textContent = "♥";
+            button.setAttribute("aria-label", "Remove " + button.dataset.itemName + " from favorites");
+        } else {
+            button.classList.remove("active");
+            button.textContent = "♡";
+            button.setAttribute("aria-label", "Add " + button.dataset.itemName + " to favorites");
+        }
+    });
+
+    favorites.forEach(function(itemId) {
+        const originalCard = document.querySelector(
+            `.view-details-btn[data-item-id="${itemId}"]`
+        )?.closest("article");
+
+        if (originalCard) {
+            const favoriteCard = originalCard.cloneNode(true);
+            favoriteCard.dataset.favoriteId = itemId;
+            favoriteCard.querySelector(".favorite-btn").remove();
+
+            favoritesList.appendChild(favoriteCard);
+        }
+    });
+
+    favoritesMessage.style.display = favoritesList.children.length ? "none" : "block";
+}
+
 document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
@@ -262,24 +333,17 @@ document.addEventListener("click", function(event) {
 
     if (favoriteButton) {
         const itemId = favoriteButton.dataset.itemId;
-        const originalCard = favoriteButton.closest("article");
-        const existingFavorite = favoritesList.querySelector(`[data-favorite-id="${itemId}"]`);
 
-        if (existingFavorite) {
-            existingFavorite.remove();
-            favoriteButton.classList.remove("active");
-            favoriteButton.textContent = "♡";
+        if (favorites.includes(itemId)) {
+            favorites = favorites.filter(function(id) {
+                return id !== itemId;
+            });
         } else {
-            const favoriteCard = originalCard.cloneNode(true);
-            favoriteCard.dataset.favoriteId = itemId;
-            favoriteCard.querySelector(".favorite-btn").remove();
-
-            favoritesList.appendChild(favoriteCard);
-            favoriteButton.classList.add("active");
-            favoriteButton.textContent = "♥";
+            favorites.push(itemId);
         }
 
-        favoritesMessage.style.display = favoritesList.children.length ? "none" : "block";
+        saveFavorites();
+        displayFavorites();
     }
 });
 
@@ -293,4 +357,6 @@ dialog.addEventListener("click", function(event) {
     }
 });
 
+displayAvailability();
 filterMenu();
+displayFavorites();

@@ -583,3 +583,34 @@ main > h1 {
         font-size: 26px;
     }
 }
+
+#foods article,
+#drinks article {
+    position: relative;
+}
+
+.availability-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.availability-badge.available {
+    background-color: #d8eddf;
+    color: #174c3c;
+}
+
+.availability-badge.out-of-stock {
+    background-color: #f8d7da;
+    color: #c62828;
+}
+
+article.out-of-stock {
+    opacity: 0.7;
+}
