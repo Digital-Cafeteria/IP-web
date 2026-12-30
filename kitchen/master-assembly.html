@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,19 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Master Assembly | Campus Cafeteria</title>
     <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
     <link rel="stylesheet" href="../css/master-assembly.css">
+
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/orders.js" defer></script>
+    <script src="../js/nav.js" defer></script>
     <script src="../js/master-assembly.js" defer></script>
 </head>
-<body>
+<body data-staff-page>
 
     <header class="site-header">
-        <a class="logo" href="kitchen-station.html">Campus Cafeteria</a>
+        <a class="logo" href="../customer/customer-home.html">Campus Cafeteria</a>
 
-        <nav class="site-nav" aria-label="Kitchen navigation">
-            <a href="kitchen-station.html">Kitchen Stations</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="../customer/customer-home.html">Home</a>
+            <a href="../customer/menu.html">Menu</a>
+            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../ordering/order-tracking.html">My Orders</a>
+            <a href="../ordering/feedback.html">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
+            <a href="kitchen-station.html">Kitchen Station</a>
             <a href="master-assembly.html" aria-current="page">Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
         </nav>
     </header>
+
+    <section class="card access-denied" id="access-denied" hidden>
+        <h1>Staff Access Required</h1>
+        <p>Sign in with a kitchen staff account to view the Master Assembly Dashboard.</p>
+        <a class="btn" href="../authentication/login.html">Log in as staff</a>
+    </section>
 
     <main>
         <section class="assembly-banner">
@@ -27,7 +44,7 @@
                 <h1>Master Assembly Dashboard</h1>
                 <p>Monitor station progress and confirm orders before sending them to pickup.</p>
             </div>
-            <span class="live-label">Sample Dashboard</span>
+            <span class="live-label">Live Orders</span>
         </section>
 
         <section class="summary-grid" aria-label="Order summary">
@@ -100,149 +117,8 @@
                 <p id="total-orders">0 orders displayed</p>
             </div>
 
-            <div class="orders-grid">
-
-                <!-- Order 1042 -->
-                <article class="assembly-card" data-order-id="1042">
-                    <div class="order-header">
-                        <div>
-                            <span class="order-number">ORDER #1042</span>
-                            <h3>Chicken Burger Combo</h3>
-                            <p>2 items · Table 04</p>
-                        </div>
-                        <span class="order-status status-progress">In Progress</span>
-                    </div>
-
-                    <div class="station-checklist">
-                        <div class="station-row">
-                            <span>Grill Station</span>
-                            <span class="station-state">Pending</span>
-                            <button class="station-action" data-station="grill">Mark Ready</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Beverage Station</span>
-                            <span class="station-state">Pending</span>
-                            <button class="station-action" data-station="beverage">Mark Ready</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Cold Prep Station</span>
-                            <span class="station-state">Pending</span>
-                            <button class="station-action" data-station="cold">Mark Ready</button>
-                        </div>
-                    </div>
-
-                    <div class="assembly-footer">
-                        <p class="assembly-message">Waiting for all stations.</p>
-                        <button class="pickup-action" disabled>Send to Pickup</button>
-                    </div>
-                </article>
-
-                <!-- Order 1043 -->
-                <article class="assembly-card" data-order-id="1043">
-                    <div class="order-header">
-                        <div>
-                            <span class="order-number">ORDER #1043</span>
-                            <h3>Grilled Sandwich & Juice</h3>
-                            <p>2 items · Table 02</p>
-                        </div>
-                        <span class="order-status status-progress">In Progress</span>
-                    </div>
-
-                    <div class="station-checklist">
-                        <div class="station-row">
-                            <span>Grill Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="grill" disabled>Completed</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Beverage Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="beverage" disabled>Completed</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Cold Prep Station</span>
-                            <span class="station-state">Pending</span>
-                            <button class="station-action" data-station="cold">Mark Ready</button>
-                        </div>
-                    </div>
-
-                    <div class="assembly-footer">
-                        <p class="assembly-message">Waiting for Cold Prep Station.</p>
-                        <button class="pickup-action" disabled>Send to Pickup</button>
-                    </div>
-                </article>
-
-                <!-- Order 1044 -->
-                <article class="assembly-card" data-order-id="1044">
-                    <div class="order-header">
-                        <div>
-                            <span class="order-number">ORDER #1044</span>
-                            <h3>Chicken Wrap & Salad</h3>
-                            <p>2 items · Table 07</p>
-                        </div>
-                        <span class="order-status status-progress">In Progress</span>
-                    </div>
-
-                    <div class="station-checklist">
-                        <div class="station-row">
-                            <span>Grill Station</span>
-                            <span class="station-state">Pending</span>
-                            <button class="station-action" data-station="grill">Mark Ready</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Beverage Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="beverage" disabled>Completed</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Cold Prep Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="cold" disabled>Completed</button>
-                        </div>
-                    </div>
-
-                    <div class="assembly-footer">
-                        <p class="assembly-message">Waiting for Grill Station.</p>
-                        <button class="pickup-action" disabled>Send to Pickup</button>
-                    </div>
-                </article>
-
-                <!-- Order 1045 -->
-                <article class="assembly-card" data-order-id="1045">
-                    <div class="order-header">
-                        <div>
-                            <span class="order-number">ORDER #1045</span>
-                            <h3>Veggie Burger Combo</h3>
-                            <p>2 items · Table 01</p>
-                        </div>
-                        <span class="order-status status-ready">Ready for Pickup</span>
-                    </div>
-
-                    <div class="station-checklist">
-                        <div class="station-row">
-                            <span>Grill Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="grill" disabled>Completed</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Beverage Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="beverage" disabled>Completed</button>
-                        </div>
-                        <div class="station-row">
-                            <span>Cold Prep Station</span>
-                            <span class="station-state">Ready</span>
-                            <button class="station-action" data-station="cold" disabled>Completed</button>
-                        </div>
-                    </div>
-
-                    <div class="assembly-footer">
-                        <p class="assembly-message">All stations completed. Order is ready.</p>
-                        <button class="pickup-action">Send to Pickup</button>
-                    </div>
-                </article>
-
-            </div>
+            <div class="orders-grid" id="assembly-orders"></div>
+            <p class="ordering-message" id="no-orders" hidden>No orders yet. New customer orders appear here automatically.</p>
         </section>
     </main>
 

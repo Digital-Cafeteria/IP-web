@@ -21,18 +21,18 @@
 .system-status {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     background: #e1f4e7;
     color: var(--success);
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1rem;
 }
 
 .status-dot {
-    width: 9px;
-    height: 9px;
+    width: 12px;
+    height: 12px;
     background: var(--success);
     border-radius: 50%;
 }
@@ -54,13 +54,15 @@
 }
 
 .station-btn {
-    padding: 0.7rem 1.5rem;
+    min-height: 54px;
+    padding: 0.8rem 1.8rem;
     border: 2px solid var(--primary);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--white);
     color: var(--primary);
     font: inherit;
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
     transition: 0.2s ease;
 }
@@ -81,20 +83,32 @@
 }
 
 .summary-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
     border-radius: var(--radius);
-    padding: var(--space-2);
+    padding: var(--space-3);
     text-align: center;
+}
+
+.summary-card:nth-child(2) {
+    border-top-color: var(--accent);
+}
+
+.summary-card:nth-child(3) {
+    border-top-color: var(--success);
 }
 
 .summary-card h3 {
     color: var(--muted);
-    font-size: 1rem;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .summary-card p {
-    font-size: 1.8rem;
+    font-size: 2.6rem;
+    line-height: 1.2;
     font-weight: 700;
     color: var(--primary);
 }
@@ -120,21 +134,22 @@
 
 .orders-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-3);
 }
 
 /* ORDER CARDS */
 
 .order-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
-    border-left: 6px solid var(--warning);
+    border-left: 8px solid var(--accent);
     border-radius: var(--radius);
     padding: var(--space-3);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .order-card[hidden] {
@@ -158,19 +173,19 @@
 }
 
 .order-header h3 {
-    font-size: 1.1rem;
+    font-size: 1.45rem;
 }
 
 .status {
-    padding: 5px 10px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 700;
 }
 
 .pending-label {
     background: #fff0d6;
-    color: var(--warning);
+    color: var(--accent);
 }
 
 .preparing-label {
@@ -185,7 +200,7 @@
 
 .order-time {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .order-items {
@@ -196,33 +211,42 @@
 }
 
 .order-items p {
-    margin: 5px 0;
+    margin: 6px 0;
+    font-size: 1.1rem;
 }
 
 /* TIMER INDICATORS */
 
 .timer {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.35rem 0.9rem;
+    border-radius: 8px;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1.2rem;
     color: var(--success);
+    background: #e1f4e7;
 }
 
 .timer.green {
     color: var(--success);
+    background: #e1f4e7;
 }
 
 .timer.yellow {
-    color: var(--warning);
+    color: var(--accent);
+    background: #fff0d6;
 }
 
 .timer.red {
     color: var(--danger);
+    background: #fde8e6;
 }
 
 .completed-label {
     color: var(--success);
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: 1rem;
 }
 
 /* ACTION BUTTONS */
@@ -230,7 +254,9 @@
 .order-action {
     width: 100%;
     margin-top: auto;
-    min-height: 46px;
+    min-height: 56px;
+    font-size: 1.05rem;
+    font-weight: 700;
 }
 
 .order-card.ready .order-action {
@@ -243,7 +269,7 @@
 .empty-message {
     text-align: center;
     padding: var(--space-4);
-    background: var(--surface);
+    background: var(--white);
     border: 1px dashed var(--border);
     border-radius: var(--radius);
     color: var(--muted);

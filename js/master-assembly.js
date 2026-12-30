@@ -1,6 +1,10 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const store = window.CafeteriaOrders;
+    const stations = store.getStations();
 
-document.addEventListener("DOMContentLoaded", () => {
-    const orderCards = document.querySelectorAll(".assembly-card");
+    const ordersGrid = document.getElementById("assembly-orders");
+    const noOrders = document.getElementById("no-orders");
+    const totalOrders = document.getElementById("total-orders");
 
     const counters = {
         active: document.getElementById("active-count"),
@@ -24,60 +28,147 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const totalOrders = document.getElementById("total-orders");
-
-    function getStationRows(card) {
-        return card.querySelectorAll(".station-row");
+    function summarizeItems(order) {
+        return order.items.map(function (line) {
+            return line.qty + "x " + line.name;
+        }).join(", ");
     }
 
-    function updateOrder(card) {
-        if (card.dataset.status === "completed") return;
-
-        const rows = getStationRows(card);
-        const allReady = [...rows].every(row =>
-            row.querySelector(".station-state").textContent.trim() === "Ready"
-        );
-
-        const status = card.querySelector(".order-status");
-        const message = card.querySelector(".assembly-message");
-        const pickupButton = card.querySelector(".pickup-action");
-
-        if (allReady) {
-            card.dataset.status = "ready-for-pickup";
-            status.textContent = "Ready for Pickup";
-            status.className = "order-status status-ready";
-            message.textContent = "All stations completed. Order is ready.";
-            pickupButton.disabled = false;
+    function orderMeta(order) {
+        const parts = [];
+        if (order.serviceType === "dine-in" && order.table) {
+            parts.push("Table " + order.table);
+        } else if (order.serviceType === "delivery") {
+            parts.push("Delivery");
         } else {
-            card.dataset.status = "in-progress";
-            status.textContent = "In Progress";
-            status.className = "order-status status-progress";
-            message.textContent = "Waiting for remaining stations.";
-            pickupButton.disabled = true;
+            parts.push("Takeaway");
+        }
+        if (order.customer && order.customer.name) {
+            parts.push(order.customer.name);
+        }
+        return parts.join(" · ");
+    }
+
+    function statusClass(status) {
+        if (status === "completed") return "status-completed";
+        if (status === "ready-for-pickup") return "status-ready";
+        return "status-progress";
+    }
+
+    function statusLabel(status) {
+        if (status === "completed") return "Sent to Pickup";
+        if (status === "ready-for-pickup") return "Ready for Pickup";
+        return "In Progress";
+    }
+
+    function buildAssemblyCard(order) {
+        const card = document.createElement("article");
+        card.className = "assembly-card";
+        card.dataset.orderId = order.id;
+        card.dataset.status = order.status;
+
+        const header = document.createElement("div");
+        header.className = "order-header";
+
+        const info = document.createElement("div");
+        const number = document.createElement("span");
+        number.className = "order-number";
+        number.textContent = "ORDER #" + order.id;
+
+        const title = document.createElement("h3");
+        title.textContent = summarizeItems(order);
+
+        const meta = document.createElement("p");
+        meta.textContent = orderMeta(order);
+
+        info.appendChild(number);
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const status = document.createElement("span");
+        status.className = "order-status " + statusClass(order.status);
+        status.textContent = statusLabel(order.status);
+
+        header.appendChild(info);
+        header.appendChild(status);
+        card.appendChild(header);
+
+        const checklist = document.createElement("div");
+        checklist.className = "station-checklist";
+
+        order.stations.forEach(function (station) {
+            const state = order.stationStatus[station] || "pending";
+            const row = document.createElement("div");
+            row.className = "station-row";
+
+            const name = document.createElement("span");
+            name.textContent = stations[station].title;
+
+            const stateEl = document.createElement("span");
+            stateEl.className = "station-state " + state;
+            stateEl.textContent = state === "ready" ? "Ready" : "Pending";
+
+            const action = document.createElement("button");
+            action.className = "station-action";
+            action.type = "button";
+            action.dataset.station = station;
+            action.textContent = state === "ready" ? "Completed" : "Mark Ready";
+            action.disabled = state === "ready" || order.status === "completed";
+
+            row.appendChild(name);
+            row.appendChild(stateEl);
+            row.appendChild(action);
+            checklist.appendChild(row);
+        });
+
+        card.appendChild(checklist);
+
+        const footer = document.createElement("div");
+        footer.className = "assembly-footer";
+
+        const message = document.createElement("p");
+        message.className = "assembly-message";
+        if (order.status === "completed") {
+            message.textContent = "Order successfully handed over to pickup.";
+        } else if (order.status === "ready-for-pickup") {
+            message.textContent = "All stations completed. Order is ready.";
+        } else {
+            const waiting = order.stations
+                .filter(function (station) { return order.stationStatus[station] !== "ready"; })
+                .map(function (station) { return stations[station].title; });
+            message.textContent = "Waiting for " + waiting.join(" and ") + ".";
         }
 
-        updateSummary();
-        updateStationOverview();
+        const pickupButton = document.createElement("button");
+        pickupButton.className = "pickup-action";
+        pickupButton.type = "button";
+        pickupButton.textContent = order.status === "completed" ? "Sent to Pickup" : "Send to Pickup";
+        pickupButton.disabled = order.status !== "ready-for-pickup";
+
+        footer.appendChild(message);
+        footer.appendChild(pickupButton);
+        card.appendChild(footer);
+
+        return card;
     }
 
-    function updateSummary() {
+    function updateSummary(orders) {
         let active = 0;
         let progress = 0;
         let pickup = 0;
         let completed = 0;
 
-        orderCards.forEach(card => {
-            switch (card.dataset.status) {
-                case "completed":
-                    completed++;
-                    break;
-                case "ready-for-pickup":
-                    pickup++;
-                    active++;
-                    break;
-                default:
-                    progress++;
-                    active++;
+        orders.forEach(function (order) {
+            if (order.status === "completed") {
+                completed++;
+                return;
+            }
+
+            active++;
+            if (order.status === "ready-for-pickup") {
+                pickup++;
+            } else {
+                progress++;
             }
         });
 
@@ -86,106 +177,68 @@ document.addEventListener("DOMContentLoaded", () => {
         counters.pickup.textContent = pickup;
         counters.completed.textContent = completed;
 
-        totalOrders.textContent = `${orderCards.length} orders displayed`;
+        totalOrders.textContent = orders.length + (orders.length === 1 ? " order displayed" : " orders displayed");
     }
 
-    function updateStationOverview() {
-        Object.keys(stationElements).forEach(station => {
+    function updateStationOverview(orders) {
+        Object.keys(stationElements).forEach(function (station) {
             let readyCount = 0;
             let totalCount = 0;
 
-            orderCards.forEach(card => {
-                if (card.dataset.status === "completed") return;
+            orders.forEach(function (order) {
+                if (order.status === "completed" || order.stations.indexOf(station) === -1) return;
 
-                card.querySelectorAll(".station-row").forEach(row => {
-                    const button = row.querySelector(".station-action");
-
-                    if (button.dataset.station === station) {
-                        totalCount++;
-
-                        if (
-                            row.querySelector(".station-state")
-                                .textContent.trim() === "Ready"
-                        ) {
-                            readyCount++;
-                        }
-                    }
-                });
+                totalCount++;
+                if (order.stationStatus[station] === "ready") readyCount++;
             });
 
             const elements = stationElements[station];
-
             elements.count.textContent = readyCount;
 
             if (totalCount > 0 && readyCount === totalCount) {
                 elements.indicator.textContent = "All Ready";
                 elements.indicator.classList.add("station-complete");
             } else {
-                elements.indicator.textContent = "In Progress";
+                elements.indicator.textContent = totalCount > 0 ? "In Progress" : "Waiting";
                 elements.indicator.classList.remove("station-complete");
             }
         });
     }
 
-    // Mark individual station items as ready.
-    document.querySelectorAll(".station-action").forEach(button => {
-        button.addEventListener("click", () => {
-            const row = button.closest(".station-row");
-            const card = button.closest(".assembly-card");
-
-            if (!row || !card || card.dataset.status === "completed") return;
-
-            row.querySelector(".station-state").textContent = "Ready";
-            button.textContent = "Completed";
-            button.disabled = true;
-
-            updateOrder(card);
+    function render() {
+        const orders = store.getOrders().slice().sort(function (a, b) {
+            return a.createdAt - b.createdAt;
         });
-    });
 
-    // Send an order to the pickup area only when every station is ready.
-    document.querySelectorAll(".pickup-action").forEach(button => {
-        button.addEventListener("click", () => {
-            const card = button.closest(".assembly-card");
-
-            if (!card || card.dataset.status !== "ready-for-pickup") return;
-
-            card.dataset.status = "completed";
-
-            const status = card.querySelector(".order-status");
-            const message = card.querySelector(".assembly-message");
-
-            status.textContent = "Sent to Pickup";
-            status.className = "order-status status-completed";
-
-            message.textContent = "Order successfully handed over to pickup.";
-
-            button.textContent = "Sent to Pickup";
-            button.disabled = true;
-
-            card.querySelectorAll(".station-action").forEach(stationButton => {
-                stationButton.disabled = true;
-            });
-
-            updateSummary();
-            updateStationOverview();
+        ordersGrid.innerHTML = "";
+        orders.forEach(function (order) {
+            ordersGrid.appendChild(buildAssemblyCard(order));
         });
-    });
 
-    // Set initial states for the sample orders.
-    orderCards.forEach(card => {
-        const allReady = [...getStationRows(card)].every(row =>
-            row.querySelector(".station-state").textContent.trim() === "Ready"
-        );
+        noOrders.hidden = orders.length > 0;
+        updateSummary(orders);
+        updateStationOverview(orders);
+    }
 
-        card.dataset.status = allReady ? "ready-for-pickup" : "in-progress";
+    ordersGrid.addEventListener("click", function (event) {
+        const stationButton = event.target.closest(".station-action");
+        if (stationButton) {
+            const card = stationButton.closest(".assembly-card");
+            if (card && card.dataset.status !== "completed") {
+                store.setStationStatus(card.dataset.orderId, stationButton.dataset.station, "ready");
+            }
+            return;
+        }
 
-        if (allReady) {
-            const pickupButton = card.querySelector(".pickup-action");
-            pickupButton.disabled = false;
+        const pickupButton = event.target.closest(".pickup-action");
+        if (pickupButton) {
+            const card = pickupButton.closest(".assembly-card");
+            if (card && card.dataset.status === "ready-for-pickup") {
+                store.sendToPickup(card.dataset.orderId);
+            }
         }
     });
 
-    updateSummary();
-    updateStationOverview();
+    store.subscribe("orders", render);
+    render();
 });

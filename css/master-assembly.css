@@ -50,7 +50,7 @@
 }
 
 .summary-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: var(--space-2);
@@ -64,7 +64,8 @@
 
 .summary-card strong {
     display: block;
-    font-size: 1.8rem;
+    font-size: 2.4rem;
+    line-height: 1.2;
     color: var(--primary);
 }
 
@@ -94,7 +95,7 @@
 }
 
 .station-overview-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: var(--space-2);
@@ -115,7 +116,7 @@
 .station-overview-card strong {
     display: block;
     color: var(--primary);
-    font-size: 1.8rem;
+    font-size: 2.2rem;
     margin-top: 0.7rem;
 }
 
@@ -126,10 +127,10 @@
 
 .overview-indicator {
     background: #fff0d1;
-    color: var(--warning);
-    padding: 0.2rem 0.55rem;
+    color: var(--accent);
+    padding: 0.3rem 0.75rem;
     border-radius: 20px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 700;
 }
 
@@ -145,11 +146,12 @@
 }
 
 .assembly-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: var(--space-2);
+    padding: var(--space-3);
     min-width: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .order-header {
@@ -168,6 +170,7 @@
 
 .order-header h3 {
     margin: 0.25rem 0;
+    font-size: 1.2rem;
 }
 
 .order-header p {
@@ -177,16 +180,16 @@
 
 .order-status {
     display: inline-block;
-    padding: 0.3rem 0.6rem;
+    padding: 0.4rem 0.8rem;
     border-radius: 20px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 700;
     white-space: nowrap;
 }
 
 .status-progress {
     background: #fff0d1;
-    color: var(--warning);
+    color: var(--accent);
 }
 
 .status-ready {
@@ -214,23 +217,29 @@
 }
 
 .station-state {
-    color: var(--warning);
+    color: var(--accent);
     font-weight: 700;
 }
 
-.station-row:has(.station-state) .station-state {
-    color: var(--warning);
+.station-row .station-state.ready {
+    color: var(--success);
+}
+
+.station-row .station-state.preparing {
+    color: #805000;
 }
 
 .station-action {
     font: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border: 1px solid var(--primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 2px solid var(--primary);
     background: #fff;
     color: var(--primary);
-    padding: 0.35rem 0.6rem;
-    border-radius: 6px;
+    min-height: 44px;
+    min-width: 120px;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
     cursor: pointer;
 }
 
@@ -263,7 +272,9 @@
 .pickup-action {
     font: inherit;
     font-weight: 700;
-    padding: 0.55rem 0.8rem;
+    font-size: 1rem;
+    min-height: 52px;
+    padding: 0.65rem 1.1rem;
     border: 2px solid var(--primary);
     border-radius: var(--radius);
     background: var(--primary);

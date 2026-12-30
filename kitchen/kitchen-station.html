@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,23 +6,40 @@
     <title>Kitchen Station | Campus Cafeteria</title>
 
     <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/customer-menu.css">
     <link rel="stylesheet" href="../css/kitchen.css">
 
+    <script src="../js/catalog.js" defer></script>
+    <script src="../js/orders.js" defer></script>
+    <script src="../js/nav.js" defer></script>
     <script src="../js/kitchen.js" defer></script>
 </head>
 
-<body>
+<body data-staff-page>
 
     <header class="site-header">
         <a class="logo" href="../customer/customer-home.html">
             Campus Cafeteria
         </a>
 
-        <nav class="site-nav" aria-label="Kitchen navigation">
+        <nav class="site-nav" aria-label="Main">
+            <a href="../customer/customer-home.html">Home</a>
+            <a href="../customer/menu.html">Menu</a>
+            <a href="../ordering/cart.html">My Cart</a>
+            <a href="../ordering/order-tracking.html">My Orders</a>
+            <a href="../ordering/feedback.html">Feedback</a>
+            <a href="../authentication/profile.html">Profile</a>
             <a href="kitchen-station.html" aria-current="page">Kitchen Station</a>
             <a href="master-assembly.html">Master Assembly</a>
+            <a class="login-link" href="../authentication/login.html">Log in</a>
         </nav>
     </header>
+
+    <section class="card access-denied" id="access-denied" hidden>
+        <h1>Staff Access Required</h1>
+        <p>Sign in with a kitchen staff account to view the Kitchen Display System.</p>
+        <a class="btn" href="../authentication/login.html">Log in as staff</a>
+    </section>
 
     <main>
 
@@ -38,7 +54,6 @@
             </span>
         </section>
 
-        <!-- Station Selection -->
         <section class="station-section">
             <h2>Kitchen Stations</h2>
 
@@ -57,7 +72,6 @@
             </div>
         </section>
 
-        <!-- Order Summary -->
         <section class="order-summary" aria-label="Order summary">
 
             <article class="summary-card">
@@ -77,7 +91,6 @@
 
         </section>
 
-        <!-- Orders -->
         <section class="orders-section">
 
             <div class="section-heading">
@@ -87,199 +100,7 @@
                 </div>
             </div>
 
-            <div class="orders-grid" id="orders-container">
-
-                <!-- GRILL ORDERS -->
-
-                <article class="order-card"
-                    data-station="grill"
-                    data-status="pending"
-                    data-minutes="8">
-
-                    <div class="order-header">
-                        <h3>Order #1042</h3>
-                        <span class="status pending-label">Pending</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:30 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>2x</strong> Burger</p>
-                        <p><strong>1x</strong> Pizza</p>
-                    </div>
-
-                    <p class="timer">
-                        Waiting: <span class="timer-value">08:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="start">
-                        Start Preparing
-                    </button>
-                </article>
-
-                <article class="order-card"
-                    data-station="grill"
-                    data-status="preparing"
-                    data-minutes="5">
-
-                    <div class="order-header">
-                        <h3>Order #1043</h3>
-                        <span class="status preparing-label">Preparing</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:34 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>1x</strong> Tibs</p>
-                        <p><strong>2x</strong> Kitfo</p>
-                    </div>
-
-                    <p class="timer">
-                        Preparing: <span class="timer-value">05:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="ready">
-                        Mark as Ready
-                    </button>
-                </article>
-
-                <article class="order-card"
-                    data-station="grill"
-                    data-status="pending"
-                    data-minutes="2">
-
-                    <div class="order-header">
-                        <h3>Order #1044</h3>
-                        <span class="status pending-label">Pending</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:38 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>1x</strong> Burger</p>
-                        <p><strong>1x</strong> Lasagna</p>
-                    </div>
-
-                    <p class="timer">
-                        Waiting: <span class="timer-value">02:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="start">
-                        Start Preparing
-                    </button>
-                </article>
-
-                <!-- BEVERAGE ORDERS -->
-
-                <article class="order-card"
-                    data-station="beverage"
-                    data-status="pending"
-                    data-minutes="3"
-                    hidden>
-
-                    <div class="order-header">
-                        <h3>Order #1045</h3>
-                        <span class="status pending-label">Pending</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:40 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>2x</strong> Fresh Juice</p>
-                        <p><strong>1x</strong> Coffee</p>
-                    </div>
-
-                    <p class="timer">
-                        Waiting: <span class="timer-value">03:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="start">
-                        Start Preparing
-                    </button>
-                </article>
-
-                <article class="order-card"
-                    data-station="beverage"
-                    data-status="preparing"
-                    data-minutes="6"
-                    hidden>
-
-                    <div class="order-header">
-                        <h3>Order #1046</h3>
-                        <span class="status preparing-label">Preparing</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:36 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>1x</strong> Tea</p>
-                        <p><strong>2x</strong> Smoothie</p>
-                    </div>
-
-                    <p class="timer">
-                        Preparing: <span class="timer-value">06:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="ready">
-                        Mark as Ready
-                    </button>
-                </article>
-
-                <!-- COLD PREP ORDERS -->
-
-                <article class="order-card"
-                    data-station="cold"
-                    data-status="pending"
-                    data-minutes="4"
-                    hidden>
-
-                    <div class="order-header">
-                        <h3>Order #1047</h3>
-                        <span class="status pending-label">Pending</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:42 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>1x</strong> Salad</p>
-                        <p><strong>2x</strong> Sandwich</p>
-                    </div>
-
-                    <p class="timer">
-                        Waiting: <span class="timer-value">04:00</span>
-                    </p>
-
-                    <button class="btn order-action" type="button" data-action="start">
-                        Start Preparing
-                    </button>
-                </article>
-
-                <article class="order-card"
-                    data-station="cold"
-                    data-status="ready"
-                    data-minutes="7"
-                    hidden>
-
-                    <div class="order-header">
-                        <h3>Order #1048</h3>
-                        <span class="status ready-label">Ready</span>
-                    </div>
-
-                    <p class="order-time">Received: 12:35 PM</p>
-
-                    <div class="order-items">
-                        <p><strong>1x</strong> Fruit Bowl</p>
-                        <p><strong>1x</strong> Salad</p>
-                    </div>
-
-                    <p class="timer">
-                        Completed: <span class="timer-value">07:00</span>
-                    </p>
-
-                    <span class="completed-label">Preparation complete</span>
-                </article>
-
-            </div>
+            <div class="orders-grid" id="orders-container"></div>
 
             <p class="empty-message" id="empty-message" hidden>
                 No orders currently assigned to this station.
