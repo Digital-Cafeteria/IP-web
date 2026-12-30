@@ -1,4 +1,3 @@
-
 const foodItems = {
     1: {
         name: "Beyaynetu",
@@ -186,10 +185,13 @@ const dialogPrice = document.getElementById("dialog-price");
 const dialogAvailability = document.getElementById("dialog-availability");
 const dialogIngredients = document.getElementById("dialog-ingredients");
 const closeDialog = document.getElementById("close-dialog");
+
 const favoritesList = document.getElementById("favorites-list");
 const favoritesMessage = document.querySelector("#favorites > p");
+
 const showAllButton = document.getElementById("show-all-btn");
 const sortPrice = document.getElementById("sort-price");
+const dietaryButtons = document.querySelectorAll(".dietary-filter");
 
 const reviewForm = document.getElementById("review-form");
 const reviewRating = document.getElementById("review-rating");
@@ -201,6 +203,7 @@ const reviewsList = document.getElementById("reviews-list");
 let favorites = JSON.parse(localStorage.getItem("cafeteriaFavorites")) || [];
 let reviews = JSON.parse(localStorage.getItem("cafeteriaReviews")) || {};
 let currentItemId = null;
+let selectedDiet = "all";
 
 const originalOrder = new Map();
 
@@ -216,6 +219,28 @@ function saveReviews() {
     localStorage.setItem("cafeteriaReviews", JSON.stringify(reviews));
 }
 
+function openFoodDetails(itemId) {
+    const item = foodItems[itemId];
+
+    if (!item || item.availability !== "Available") {
+        return;
+    }
+
+    currentItemId = String(itemId);
+
+    dialogName.textContent = item.name;
+    dialogImage.src = item.image;
+    dialogImage.alt = item.name;
+    dialogDescription.textContent = item.description;
+    dialogPrice.textContent = "Price: " + item.price;
+    dialogAvailability.textContent = "Availability: " + item.availability;
+    dialogIngredients.textContent = item.ingredients;
+
+    displayReviews(currentItemId);
+    reviewForm.reset();
+
+    dialog.showModal();
+}
 
 function filterMenu() {
     const params = new URLSearchParams(window.location.search);
@@ -248,7 +273,13 @@ function filterMenu() {
         const matchesSearch = !search ||
             searchableText.includes(search.trim().toLowerCase());
 
-        const isVisible = matchesCategory && matchesSearch;
+        let matchesDiet = true;
+
+        if (card.closest("#foods") && selectedDiet !== "all") {
+            matchesDiet = card.dataset.diet === selectedDiet;
+        }
+
+        const isVisible = matchesCategory && matchesSearch && matchesDiet;
 
         card.style.display = isVisible ? "" : "none";
 
@@ -277,8 +308,6 @@ function filterMenu() {
     message.textContent = visibleItems ? "" : "No matching food or drinks found.";
     message.style.display = visibleItems ? "none" : "block";
 }
-
-
 
 function displayAvailability() {
     const cards = document.querySelectorAll("#foods article, #drinks article");
@@ -310,17 +339,10 @@ function displayAvailability() {
             card.classList.add("out-of-stock");
         }
 
-        const buttons = card.querySelectorAll("button:not(.favorite-btn)");
-
-        buttons.forEach(function(button) {
-            if (button.classList.contains("view-details-btn")) {
-                button.disabled = !isAvailable;
-                button.textContent = isAvailable ? "View Details" : "Unavailable";
-            }
-        });
+        detailsButton.disabled = !isAvailable;
+        detailsButton.textContent = isAvailable ? "View Details" : "Unavailable";
     });
 }
-
 
 function displayFavorites() {
     favoritesList.innerHTML = "";
@@ -348,8 +370,14 @@ function displayFavorites() {
 
         if (originalCard) {
             const favoriteCard = originalCard.cloneNode(true);
+            favoriteCard.style.display = "";
             favoriteCard.dataset.favoriteId = itemId;
-            favoriteCard.querySelector(".favorite-btn").remove();
+
+            const favoriteButton = favoriteCard.querySelector(".favorite-btn");
+
+            if (favoriteButton) {
+                favoriteButton.remove();
+            }
 
             favoritesList.appendChild(favoriteCard);
         }
@@ -406,7 +434,7 @@ function displayReviews(itemId) {
     }
 
     const totalRating = itemReviews.reduce(function(total, review) {
-        return total + review.rating;
+        return total + Number(review.rating);
     }, 0);
 
     const average = totalRating / itemReviews.length;
@@ -486,25 +514,7 @@ document.addEventListener("click", function(event) {
     const detailsButton = event.target.closest(".view-details-btn");
 
     if (detailsButton) {
-        const itemId = detailsButton.dataset.itemId;
-        const item = foodItems[itemId];
-
-        if (item) {
-            currentItemId = itemId;
-
-            dialogName.textContent = item.name;
-            dialogImage.src = item.image;
-            dialogImage.alt = item.name;
-            dialogDescription.textContent = item.description;
-            dialogPrice.textContent = "Price: " + item.price;
-            dialogAvailability.textContent = "Availability: " + item.availability;
-            dialogIngredients.textContent = item.ingredients;
-
-            displayReviews(currentItemId);
-            reviewForm.reset();
-
-            dialog.showModal();
-        }
+        openFoodDetails(detailsButton.dataset.itemId);
     }
 
     const favoriteButton = event.target.closest(".favorite-btn");
@@ -522,6 +532,20 @@ document.addEventListener("click", function(event) {
 
         saveFavorites();
         displayFavorites();
+    }
+
+    const dietaryButton = event.target.closest(".dietary-filter");
+
+    if (dietaryButton) {
+        selectedDiet = dietaryButton.dataset.diet;
+
+        dietaryButtons.forEach(function(button) {
+            button.classList.remove("active");
+        });
+
+        dietaryButton.classList.add("active");
+
+        filterMenu();
     }
 });
 
@@ -575,3 +599,13 @@ displayAvailability();
 filterMenu();
 displayFavorites();
 displayCardRatings();
+
+dietaryButtons.forEach(function(button) {
+    button.classList.toggle("active", button.dataset.diet === selectedDiet);
+});
+
+const requestedItem = new URLSearchParams(window.location.search).get("item");
+
+if (requestedItem && foodItems[requestedItem]) {
+    openFoodDetails(requestedItem);
+}
