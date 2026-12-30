@@ -76,7 +76,7 @@ digital-cafeteria/
 
 1. Clone or download the project.
 2. Open the project folder in Visual Studio Code.
-3. Open the main HTML file in a browser.
+3. Open `customer/customer-home.html` (or `authentication/login.html` for the login page) in a browser.
 4. Explore the different modules.
 
 ## Project Objective
