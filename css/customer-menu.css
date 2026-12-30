@@ -1,15 +1,12 @@
 :root {
-    --menu-primary: var(--primary, #1f6f54);
-    --menu-primary-dark: var(--primary-dark, #154d3a);
-    --menu-accent: var(--accent, #f2b134);
-    --menu-bg: var(--bg, #f3f7f5);
-    --menu-surface: var(--surface, #ffffff);
-    --menu-text: var(--text, #1d2b26);
-    --menu-muted: var(--muted, #586b63);
-    --menu-border: var(--border, #c9d6d0);
-    --menu-danger: var(--danger, #b3261e);
-    --menu-secondary: #6b9b72;
-    --menu-radius: var(--radius, 10px);
+    --primary: #174C3C;
+    --secondary: #6B9B72;
+    --background: #F5F3E9;
+    --accent: #E6A23C;
+    --text: #252525;
+    --white: #FFFFFF;
+    --border: #D9DED5;
+    --danger: #C62828;
 }
 
 * {
@@ -19,9 +16,9 @@
 }
 
 body {
-    font-family: var(--font, Arial, sans-serif);
-    background-color: var(--menu-bg);
-    color: var(--menu-text);
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
@@ -29,14 +26,14 @@ body {
 }
 
 .site-header {
-    background-color: var(--menu-primary);
+    background-color: var(--primary);
     padding: var(--space-2, 1rem) var(--space-3, 1.5rem);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-1, 0.5rem);
-    border-bottom: 4px solid var(--menu-accent);
+    border-bottom: 4px solid var(--accent);
 }
 
 .logo {
@@ -62,7 +59,7 @@ body {
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
     text-decoration: underline;
-    color: var(--menu-accent);
+    color: var(--accent);
 }
 
 main {
@@ -78,21 +75,21 @@ main > section {
 }
 
 main > section > h2 {
-    color: var(--menu-primary);
+    color: var(--primary);
     margin-bottom: 20px;
     font-size: 26px;
 }
 
 .hero {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     padding: 50px 35px;
     border-radius: 12px;
     text-align: center;
 }
 
 .hero h1 {
-    color: var(--menu-surface);
+    color: var(--white);
     font-size: clamp(25px, 4vw, 36px);
     margin-bottom: 15px;
 }
@@ -105,8 +102,8 @@ main > section > h2 {
 .hero a,
 .cta-section a {
     display: inline-block;
-    background-color: var(--menu-accent);
-    color: var(--menu-text);
+    background-color: var(--accent);
+    color: var(--text);
     padding: 12px 25px;
     border-radius: 6px;
     text-decoration: none;
@@ -116,8 +113,8 @@ main > section > h2 {
 
 .hero a:hover,
 .cta-section a:hover {
-    background-color: var(--menu-primary-dark);
-    color: var(--menu-surface);
+    background-color: var(--secondary);
+    color: var(--white);
 }
 
 .page-banner {
@@ -125,13 +122,13 @@ main > section > h2 {
 }
 
 .page-banner h1 {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-size: 32px;
     margin-bottom: 10px;
 }
 
 .page-banner p {
-    color: var(--menu-muted);
+    color: #777;
 }
 
 .search-form {
@@ -144,14 +141,14 @@ main > section > h2 {
     flex: 1;
     min-width: 0;
     padding: 13px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 15px;
 }
 
 .search-form button {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 13px 25px;
     border-radius: 6px;
@@ -161,7 +158,7 @@ main > section > h2 {
 }
 
 .search-form button:hover {
-    background-color: var(--menu-primary-dark);
+    background-color: var(--secondary);
 }
 
 .category-list {
@@ -173,10 +170,10 @@ main > section > h2 {
 
 .category-list a {
     display: block;
-    background-color: var(--menu-surface);
-    color: var(--menu-primary);
+    background-color: var(--white);
+    color: var(--primary);
     padding: 14px 25px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
     border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
@@ -184,8 +181,8 @@ main > section > h2 {
 }
 
 .category-list a:hover {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
 }
 
 .popular-grid {
@@ -195,15 +192,15 @@ main > section > h2 {
 }
 
 .popular-grid > a {
-    color: var(--menu-text);
+    color: var(--text);
     text-decoration: none;
     min-width: 0;
 }
 
 .popular-grid article {
     height: 100%;
-    background-color: var(--menu-surface);
-    border: 1px solid var(--menu-border);
+    background-color: var(--white);
+    border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
     padding-bottom: 20px;
@@ -216,7 +213,7 @@ main > section > h2 {
 }
 
 .popular-grid article h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     padding: 15px 15px 5px;
 }
 
@@ -232,16 +229,16 @@ main > section > h2 {
 }
 
 .popular-grid article p:last-child {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-weight: bold;
 }
 
 .cta-section {
-    background-color: var(--menu-surface);
+    background-color: var(--white);
     text-align: center;
     padding: 35px;
     border-radius: 12px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
 }
 
 .cta-section p {
@@ -249,15 +246,15 @@ main > section > h2 {
 }
 
 .site-footer {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     text-align: center;
     padding: 20px;
     margin-top: 40px;
 }
 
 .site-footer p {
-    color: var(--menu-surface);
+    color: var(--white);
 }
 
 #foods,
@@ -277,8 +274,8 @@ main > section > h2 {
 #drinks article {
     position: relative;
     min-width: 0;
-    background-color: var(--menu-surface);
-    border: 1px solid var(--menu-border);
+    background-color: var(--white);
+    border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
     padding-bottom: 65px;
@@ -293,7 +290,7 @@ main > section > h2 {
 
 #foods article h3,
 #drinks article h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-size: 20px;
     padding: 15px 15px 5px;
 }
@@ -316,7 +313,7 @@ main > section > h2 {
 
 #foods article p:nth-of-type(2),
 #drinks article p:nth-of-type(2) {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-weight: bold;
 }
 
@@ -324,8 +321,8 @@ main > section > h2 {
     position: absolute;
     bottom: 15px;
     left: 15px;
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 10px 16px;
     border-radius: 6px;
@@ -335,7 +332,7 @@ main > section > h2 {
 }
 
 .view-details-btn:hover {
-    background-color: var(--menu-primary-dark);
+    background-color: var(--secondary);
 }
 
 .favorite-btn {
@@ -343,7 +340,7 @@ main > section > h2 {
     bottom: 12px;
     right: 15px;
     background-color: transparent;
-    color: var(--menu-text);
+    color: var(--text);
     border: none;
     font-size: 28px;
     line-height: 1;
@@ -356,24 +353,24 @@ main > section > h2 {
 }
 
 .favorite-btn.active {
-    color: var(--menu-danger);
+    color: var(--danger);
 }
 
 #favorites {
     padding: 30px;
-    background-color: var(--menu-surface);
-    border: 1px solid var(--menu-border);
+    background-color: var(--white);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 #favorites h2 {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-size: 28px;
     margin-bottom: 20px;
 }
 
 #favorites > p {
-    color: var(--menu-muted);
+    color: #777;
     margin-bottom: 20px;
 }
 
@@ -386,8 +383,8 @@ main > section > h2 {
 #favorites-list article {
     position: relative;
     min-width: 0;
-    background-color: var(--menu-bg);
-    border: 1px solid var(--menu-border);
+    background-color: var(--background);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 15px 15px 65px;
     overflow: hidden;
@@ -400,7 +397,7 @@ main > section > h2 {
 }
 
 #favorites-list article h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     margin-bottom: 10px;
 }
 
@@ -414,12 +411,12 @@ main > section > h2 {
 }
 
 #favorites-list article p {
-    color: var(--menu-text);
+    color: var(--text);
     margin-bottom: 10px;
 }
 
 #favorites-list article p:nth-of-type(2) {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-weight: bold;
 }
 
@@ -435,8 +432,8 @@ main > section > h2 {
     padding: 25px;
     border: none;
     border-radius: 14px;
-    background-color: var(--menu-surface);
-    color: var(--menu-text);
+    background-color: var(--white);
+    color: var(--text);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
 }
 
@@ -445,12 +442,12 @@ main > section > h2 {
 }
 
 #food-dialog h2 {
-    color: var(--menu-primary);
+    color: var(--primary);
     margin-bottom: 15px;
 }
 
 #food-dialog h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     margin-bottom: 8px;
 }
 
@@ -468,8 +465,8 @@ main > section > h2 {
 }
 
 #close-dialog {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 6px 14px;
     border-radius: 6px;
@@ -480,7 +477,7 @@ main > section > h2 {
 }
 
 #close-dialog:hover {
-    background-color: var(--menu-primary-dark);
+    background-color: var(--secondary);
 }
 
 .availability-badge {
@@ -497,12 +494,12 @@ main > section > h2 {
 
 .availability-badge.available {
     background-color: #d8eddf;
-    color: var(--menu-primary);
+    color: var(--primary);
 }
 
 .availability-badge.out-of-stock {
     background-color: #f8d7da;
-    color: var(--menu-danger);
+    color: var(--danger);
 }
 
 article.out-of-stock {
@@ -518,11 +515,11 @@ article.out-of-stock .view-details-btn {
 #menu-controls,
 .menu-controls {
     display: block;
-    background-color: var(--menu-surface);
+    background-color: var(--white);
     padding: 20px;
     margin: 25px 0;
     border-radius: 12px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
 }
 
 .menu-controls-row {
@@ -540,8 +537,8 @@ article.out-of-stock .view-details-btn {
 }
 
 #show-all-btn {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 10px 20px;
     border-radius: 6px;
@@ -551,27 +548,27 @@ article.out-of-stock .view-details-btn {
 }
 
 #show-all-btn:hover {
-    background-color: var(--menu-primary-dark);
+    background-color: var(--secondary);
 }
 
 .sort-control label {
-    color: var(--menu-text);
+    color: var(--text);
     font-weight: 600;
 }
 
 #sort-price {
     padding: 10px 15px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background-color: var(--menu-surface);
-    color: var(--menu-text);
+    background-color: var(--white);
+    color: var(--text);
     font-size: 14px;
     cursor: pointer;
 }
 
 #sort-price:focus {
-    outline: 2px solid var(--menu-secondary);
-    border-color: var(--menu-primary);
+    outline: 2px solid var(--secondary);
+    border-color: var(--primary);
 }
 
 .dietary-group {
@@ -579,7 +576,7 @@ article.out-of-stock .view-details-btn {
 }
 
 .dietary-group h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     font-size: 16px;
     margin-bottom: 10px;
 }
@@ -592,45 +589,45 @@ article.out-of-stock .view-details-btn {
 
 .dietary-filter {
     padding: 10px 20px;
-    border: 1px solid var(--menu-primary);
+    border: 1px solid var(--primary);
     border-radius: 6px;
-    background-color: var(--menu-surface);
-    color: var(--menu-primary);
+    background-color: var(--white);
+    color: var(--primary);
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dietary-filter:hover,
 .dietary-filter.active {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
 }
 
 .dietary-filter:focus-visible {
-    outline: 3px solid var(--menu-accent);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
 #rating-section {
     margin-top: 25px;
     padding-top: 20px;
-    border-top: 1px solid var(--menu-border);
+    border-top: 1px solid var(--border);
 }
 
 #rating-section h3 {
-    color: var(--menu-primary);
+    color: var(--primary);
     margin-bottom: 15px;
 }
 
 #average-rating {
-    color: #c47f17;
+    color: var(--accent);
     font-size: 22px;
     font-weight: bold;
     margin-bottom: 5px;
 }
 
 #review-count {
-    color: var(--menu-secondary);
+    color: var(--secondary);
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -643,26 +640,26 @@ article.out-of-stock .view-details-btn {
 }
 
 #review-form label {
-    color: var(--menu-text);
+    color: var(--text);
     font-weight: 600;
 }
 
 #review-rating {
     padding: 10px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: var(--menu-surface);
-    color: var(--menu-text);
+    background-color: var(--white);
+    color: var(--text);
     font-size: 14px;
 }
 
 #review-text {
     min-height: 100px;
     padding: 12px;
-    border: 1px solid var(--menu-border);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: var(--menu-surface);
-    color: var(--menu-text);
+    background-color: var(--white);
+    color: var(--text);
     font-family: inherit;
     font-size: 14px;
     resize: vertical;
@@ -670,13 +667,13 @@ article.out-of-stock .view-details-btn {
 
 #review-rating:focus,
 #review-text:focus {
-    outline: 2px solid var(--menu-secondary);
-    border-color: var(--menu-primary);
+    outline: 2px solid var(--secondary);
+    border-color: var(--primary);
 }
 
 #review-form button {
-    background-color: var(--menu-primary);
-    color: var(--menu-surface);
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 12px;
     border-radius: 8px;
@@ -686,7 +683,7 @@ article.out-of-stock .view-details-btn {
 }
 
 #review-form button:hover {
-    background-color: var(--menu-primary-dark);
+    background-color: var(--secondary);
 }
 
 #reviews-list {
@@ -696,32 +693,32 @@ article.out-of-stock .view-details-btn {
 }
 
 .review-card {
-    background-color: var(--menu-bg);
-    border: 1px solid var(--menu-border);
+    background-color: var(--background);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 15px;
 }
 
 .review-card p:first-child {
-    color: #c47f17;
+    color: var(--accent);
     font-size: 18px;
     margin-bottom: 8px;
 }
 
 .review-card p:nth-child(2) {
-    color: var(--menu-text);
+    color: var(--text);
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 .review-card small {
     display: block;
-    color: var(--menu-secondary);
+    color: var(--secondary);
     margin-top: 10px;
 }
 
 .card-rating {
-    color: #c47f17;
+    color: var(--accent);
     font-size: 14px;
     font-weight: 600;
     margin: 8px 0;
